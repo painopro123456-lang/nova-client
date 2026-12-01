@@ -552,18 +552,18 @@ function SettingsPage({ memoryMb, setMemoryMb, updateInfo, updateBusy, updateErr
       setDeleteBusy(false);
     }
   };
-  return <section className="local-instances">
-    <div className="eyebrow">NOVA PREFERENCES</div><h2>Launcher settings</h2>
+  return <section className="local-instances settings-workspace">
+    <div className="settings-page-intro"><div className="eyebrow">PERSONALIZE YOUR SETUP</div><h2>Settings</h2><p>Control your game memory, keep NOVA current, and manage local launcher data.</p></div>
+    <div className="settings-layout">
     <p>Choose how much memory NOVA gives Minecraft when it launches. The setting is saved on this PC.</p>
-    <div className="instance-create">
+    <div className="feature-card settings-memory-card"><div className="settings-card-heading"><div className="feature-icon purple"><Cpu size={18}/></div><div><b>Game memory</b><p>Choose how much RAM Minecraft can use.</p></div></div><div className="instance-create">
       <label htmlFor="nova-ram-setting">MAXIMUM MEMORY</label>
       <select id="nova-ram-setting" value={String(memoryMb)} onChange={e=>setMemoryMb(Number(e.target.value))}>
         <option value="2048">2 GB (recommended for 4 GB PCs)</option><option value="3072">3 GB</option><option value="4096">4 GB (default)</option><option value="6144">6 GB</option><option value="8192">8 GB</option>
       </select>
     </div>
-    <div className="catalog-note">Restart Minecraft after changing this setting. Leave enough memory for Windows and other apps.</div>
-    <div className="section-heading"><div><div className="eyebrow">NOVA SOFTWARE</div><h2>Updates</h2></div></div>
-    <div className="feature-card updater-card">
+    <div className="catalog-note">Restart Minecraft after changing this setting. Leave enough memory for Windows and other apps.</div></div>
+    <div className="feature-card updater-card settings-updates-card"><div className="settings-card-heading"><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b>Application updates</b><p>Check for the latest NOVA release.</p></div></div>
       <div className="feature-icon blue"><ArrowDownToLine size={18}/></div>
       <b>{updateInfo?.available ? "A new NOVA version is ready" : "Keep NOVA up to date"}</b>
       <p>{updateInfo ? (updateInfo.available ? "Version "+updateInfo.latestVersion+" is available. Your current version is "+updateInfo.currentVersion+"." : (updateInfo.releasePublished === false ? "NOVA has not published its first release yet. Update checks will be available after a release is published." : "You're running the latest published version ("+updateInfo.currentVersion+").")) : "Check GitHub for the latest official NOVA release."}</p>
@@ -575,14 +575,14 @@ function SettingsPage({ memoryMb, setMemoryMb, updateInfo, updateBusy, updateErr
       </div>
       <span className="feature-status">{updateInfo ? "CURRENT VERSION "+updateInfo.currentVersion : "UPDATE STATUS NOT CHECKED"}</span>
     </div>
-    <div className="section-heading"><div><div className="eyebrow">LOCAL STORAGE</div><h2>Application data</h2></div></div>
-    <div className="feature-card">
+    <div className="feature-card settings-data-card"><div className="settings-card-heading"><div className="feature-icon"><HardDrive size={18}/></div><div><b>Local application data</b><p>Remove launcher files stored on this PC.</p></div></div>
       <b>Delete application data</b>
       <p>Permanently removes downloaded modpacks, Minecraft files, saved sign-in data, logs, and NOVA's local settings from this PC. The NOVA app itself stays installed.</p>
       {deleteError&&<div className="catalog-note error" role="alert">{deleteError}</div>}
       <button className="secondary-btn" onClick={deleteApplicationData} disabled={deleteBusy} style={{borderColor:"rgba(239,92,92,.55)",color:"#ff8b8b"}}>
         {deleteBusy?"Deleting application data…":"Delete application data"}
       </button>
+    </div>
     </div>
   </section>;
 }
