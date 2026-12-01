@@ -450,7 +450,7 @@ function LocalInstances({ versions, memoryMb, setPage, launchState, setLaunchSta
       <div className="nova-pack-manager-head">
         <div className="nova-pack-manager-identity">
           {selectedInstance.iconUrl?<img src={selectedInstance.iconUrl} alt="" className="nova-pack-manager-icon"/>:<div className="nova-pack-manager-icon nova-pack-manager-placeholder"><Box size={30}/></div>}
-          <div><h2 id="selected-instance-title">{selectedInstance.name}</h2><p><span><Package size={13}/> {selectedInstance.loader||"Minecraft"}</span><i/> {selectedInstance.minecraftVersion} <i/> <span><Clock size={13}/> {selectedInstance.source==="custom"?"Custom profile":"Installed modpack"}</span></p></div>
+          <div><h2 id="selected-instance-title">{selectedInstance.name||selectedInstance.instanceName}</h2><p><span><Package size={13}/> {selectedInstance.loader||"Minecraft"}</span><i/> {selectedInstance.minecraftVersion} <i/> <span><Clock size={13}/> {selectedInstance.source==="custom"?"Custom profile":"Installed modpack"}</span></p></div>
         </div>
         <div className="nova-pack-manager-actions">
           {launchState?.instanceName===selectedInstance.instanceName&&["starting","running","stopping"].includes(launchState.phase)?<button className="nova-stop-button" onClick={()=>stopInstance(selectedInstance)} disabled={launchState.phase==="stopping"}><Square size={14} fill="currentColor"/> {launchState.phase==="starting"?"Starting…":launchState.phase==="stopping"?"Stopping…":"Stop"}</button>:<button className="primary-btn" onClick={()=>playPack(selectedInstance)}><Play size={15} fill="currentColor"/> Play</button>}
@@ -469,7 +469,7 @@ function LocalInstances({ versions, memoryMb, setPage, launchState, setLaunchSta
           <button className="secondary-btn" onClick={()=>openInstancePanel(selectedInstance,"content")}><Eye size={15}/> View content</button>
           <button className="icon-btn" title="Manage mods" onClick={()=>{try{localStorage.setItem("nova.modsTargetInstance",selectedInstance.instanceName)}catch{}setSelectedInstance(null);setPage("mods");}}><Wrench size={16}/></button>
         </div>
-        <div className="nova-pack-provider"><span><ShieldCheck size={15}/> Installed from <b>{selectedInstance.source==="modrinth"?"Modrinth":"CurseForge"}</b></span><span>{selectedInstance.minecraftVersion} · {selectedInstance.loader}{selectedInstance.loaderVersion?" "+selectedInstance.loaderVersion:""}</span><button onClick={()=>openInstancePanel(selectedInstance,"content")}><RefreshCw size={14}/> Refresh</button></div>
+        <div className="nova-pack-provider"><span><ShieldCheck size={15}/> Installed from <b>{selectedInstance.source==="custom"?"NOVA local profile":selectedInstance.source==="modrinth"?"Modrinth":"CurseForge"}</b></span><span>{selectedInstance.minecraftVersion} · {selectedInstance.loader}{selectedInstance.loaderVersion?" "+selectedInstance.loaderVersion:""}</span><button onClick={()=>openInstancePanel(selectedInstance,"content")}><RefreshCw size={14}/> Refresh</button></div>
         <div className="nova-pack-section-title"><div><h3>Additional content</h3><p>Mods included in this installed modpack.</p></div><button className="primary-btn" onClick={()=>{try{localStorage.setItem("nova.modsTargetInstance",selectedInstance.instanceName)}catch{}setSelectedInstance(null);setPage("mods");}}><Plus size={14}/> Add content</button></div>
         {instancePanel?.instance?.instanceName===selectedInstance.instanceName&&instancePanel.tab==="content"?(instancePanel.loading?<div className="catalog-note">Loading installed content…</div>:instancePanel.error?<div className="catalog-note error">{instancePanel.error}</div>:<div className="nova-pack-file-list">
           <div className="nova-pack-file-head"><span>Project / file</span><span>File size</span><span>Actions</span></div>
@@ -555,7 +555,6 @@ function SettingsPage({ memoryMb, setMemoryMb, updateInfo, updateBusy, updateErr
   return <section className="local-instances settings-workspace">
     <div className="settings-page-intro"><div className="eyebrow">PERSONALIZE YOUR SETUP</div><h2>Settings</h2><p>Control your game memory, keep NOVA current, and manage local launcher data.</p></div>
     <div className="settings-layout">
-    <p>Choose how much memory NOVA gives Minecraft when it launches. The setting is saved on this PC.</p>
     <div className="feature-card settings-memory-card"><div className="settings-card-heading"><div className="feature-icon purple"><Cpu size={18}/></div><div><b>Game memory</b><p>Choose how much RAM Minecraft can use.</p></div></div><div className="instance-create">
       <label htmlFor="nova-ram-setting">MAXIMUM MEMORY</label>
       <select id="nova-ram-setting" value={String(memoryMb)} onChange={e=>setMemoryMb(Number(e.target.value))}>
@@ -564,7 +563,6 @@ function SettingsPage({ memoryMb, setMemoryMb, updateInfo, updateBusy, updateErr
     </div>
     <div className="catalog-note">Restart Minecraft after changing this setting. Leave enough memory for Windows and other apps.</div></div>
     <div className="feature-card updater-card settings-updates-card"><div className="settings-card-heading"><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b>Application updates</b><p>Check for the latest NOVA release.</p></div></div>
-      <div className="feature-icon blue"><ArrowDownToLine size={18}/></div>
       <b>{updateInfo?.available ? "A new NOVA version is ready" : "Keep NOVA up to date"}</b>
       <p>{updateInfo ? (updateInfo.available ? "Version "+updateInfo.latestVersion+" is available. Your current version is "+updateInfo.currentVersion+"." : (updateInfo.releasePublished === false ? "NOVA has not published its first release yet. Update checks will be available after a release is published." : "You're running the latest published version ("+updateInfo.currentVersion+").")) : "Check GitHub for the latest official NOVA release."}</p>
       {updateInfo?.available && <div className="catalog-note"><b>Release notes</b><p style={{whiteSpace:"pre-wrap",marginTop:8}}>{updateInfo.releaseNotes}</p></div>}
