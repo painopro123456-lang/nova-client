@@ -24,7 +24,7 @@ function Sidebar({ page, setPage, signedIn, accountName, onSignOut }) {
     <div className="nova-profile"><div className="nova-avatar">{(accountName||"N").slice(0,1).toUpperCase()}</div><div className="nova-profile-copy"><b>{signedIn ? (accountName || "Microsoft account") : "Guest profile"}</b><span><i className={signedIn?"online":""}/>{signedIn ? "Microsoft connected" : "Account not connected"}</span></div><ChevronDown size={15}/></div>
     <div className="nova-side-overline">WORKSPACE</div>
     <nav className="nova-navigation">{navGroups.map(group => <section className="nav-group" key={group.label}><div className="nav-label">{group.label}</div>{group.items.map(item => <button key={item.id} className={page === item.id ? "nav-item active" : "nav-item"} title={item.label} aria-label={item.label} onClick={() => setPage(item.id)}><item.icon size={17}/><span>{item.label}</span>{item.id === "pvp" && <span className="nav-dot"/>}{page===item.id&&<i className="nova-nav-active"/>}</button>)}</section>)}</nav>
-    <div className="nova-sidebar-bottom"><div className="nova-sidebar-status"><span className="status-pulse"/><span>All systems operational</span></div>{signedIn && <button className="help-link" title="Sign out" aria-label="Sign out" onClick={onSignOut}>Sign out</button>}<button className="help-link" onClick={() => setPage("settings")}><Settings size={15}/> Preferences & support</button><div className="nova-sidebar-foot"><span>NOVA CLIENT</span><b>0.1.321</b></div></div>
+    <div className="nova-sidebar-bottom"><div className="nova-sidebar-status"><span className="status-pulse"/><span>All systems operational</span></div>{signedIn && <button className="help-link" title="Sign out" aria-label="Sign out" onClick={onSignOut}>Sign out</button>}<button className="help-link" onClick={() => setPage("settings")}><Settings size={15}/> Preferences & support</button><div className="nova-sidebar-foot"><span>NOVA CLIENT</span><b>0.1.326</b></div></div>
   </aside>;
 }
 function Topbar({ title, subtitle, onShowDownloads, hasDownloads }) {
@@ -37,7 +37,7 @@ function Topbar({ title, subtitle, onShowDownloads, hasDownloads }) {
 
 function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versionsLoading, loaderType, setLoaderType, launching, onLaunch, onLogin, signedIn, accountName, loginBusy, loginUrl, message }) {
   return <div className="nova-home nova-home-premium">
-    <div className="nova-welcome-strip"><div><i/> NOVA / MINECRAFT JAVA <span>/</span> YOUR SPACE</div><small>DESKTOP EDITION · 0.1.321</small></div>
+    <div className="nova-welcome-strip"><div><i/> NOVA / MINECRAFT JAVA <span>/</span> YOUR SPACE</div><small>DESKTOP EDITION · 0.1.326</small></div>
     <section className="nova-world-hero">
       <div className="nova-world-copy">
         <div className="nova-hero-kicker"><Sparkles size={14}/> THE WORLD IS YOURS TO SHAPE</div>
