@@ -31,6 +31,11 @@
     "targets": [
       "nsis"
     ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
     "category": "Game",
     "shortDescription": "A modern Minecraft Java launcher",
     "longDescription": "NOVA Client is a Windows-first Minecraft Java launcher."
