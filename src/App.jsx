@@ -549,37 +549,12 @@ function SettingsPage({ memoryMb, setMemoryMb, updateInfo, updateBusy, updateErr
       setDeleteBusy(false);
     }
   };
-  return <section className="local-instances">
-    <div className="eyebrow">NOVA PREFERENCES</div><h2>Launcher settings</h2>
-    <p>Choose how much memory NOVA gives Minecraft when it launches. The setting is saved on this PC.</p>
-    <div className="instance-create">
-      <label htmlFor="nova-ram-setting">MAXIMUM MEMORY</label>
-      <select id="nova-ram-setting" value={String(memoryMb)} onChange={e=>setMemoryMb(Number(e.target.value))}>
-        <option value="2048">2 GB (recommended for 4 GB PCs)</option><option value="3072">3 GB</option><option value="4096">4 GB (default)</option><option value="6144">6 GB</option><option value="8192">8 GB</option>
-      </select>
-    </div>
-    <div className="catalog-note">Restart Minecraft after changing this setting. Leave enough memory for Windows and other apps.</div>
-    <div className="section-heading"><div><div className="eyebrow">NOVA SOFTWARE</div><h2>Updates</h2></div></div>
-    <div className="feature-card updater-card">
-      <div className="feature-icon blue"><ArrowDownToLine size={18}/></div>
-      <b>{updateInfo?.available ? "A new NOVA version is ready" : "Keep NOVA up to date"}</b>
-      <p>{updateInfo ? (updateInfo.available ? "Version "+updateInfo.latestVersion+" is available. Your current version is "+updateInfo.currentVersion+"." : (updateInfo.releasePublished === false ? "NOVA has not published its first release yet. Update checks will be available after a release is published." : "You're running the latest published version ("+updateInfo.currentVersion+").")) : "Check GitHub for the latest official NOVA release."}</p>
-      {updateInfo?.available && <div className="catalog-note"><b>Release notes</b><p style={{whiteSpace:"pre-wrap",marginTop:8}}>{updateInfo.releaseNotes}</p></div>}
-      {updateError && <div className="catalog-note error">{updateError}</div>}
-      <div className="pack-install-row">
-        <button className="secondary-btn" onClick={onCheckUpdates} disabled={updateBusy}>{updateBusy?"Checking…":"Check for updates"}</button>
-        {updateInfo?.available && <button className="primary-btn" onClick={onInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Preparing update…" :"Install update"}</button>}
-      </div>
-      <span className="feature-status">{updateInfo ? "CURRENT VERSION "+updateInfo.currentVersion : "UPDATE STATUS NOT CHECKED"}</span>
-    </div>
-    <div className="section-heading"><div><div className="eyebrow">LOCAL STORAGE</div><h2>Application data</h2></div></div>
-    <div className="feature-card">
-      <b>Delete application data</b>
-      <p>Permanently removes downloaded modpacks, Minecraft files, saved sign-in data, logs, and NOVA's local settings from this PC. The NOVA app itself stays installed.</p>
-      {deleteError&&<div className="catalog-note error" role="alert">{deleteError}</div>}
-      <button className="secondary-btn" onClick={deleteApplicationData} disabled={deleteBusy} style={{borderColor:"rgba(239,92,92,.55)",color:"#ff8b8b"}}>
-        {deleteBusy?"Deleting application data…":"Delete application data"}
-      </button>
+  return <section className="nova-settings-page">
+    <header className="nova-page-intro"><div><div className="eyebrow">PERSONALIZE YOUR SETUP</div><h2>Settings</h2><p>Fine-tune performance, keep NOVA current, and manage local data.</p></div><div className="nova-settings-mark"><SlidersHorizontal size={25}/></div></header>
+    <div className="nova-settings-grid">
+      <article className="nova-settings-card nova-memory-card"><div className="nova-settings-card-head"><span className="nova-settings-icon"><Gauge size={19}/></span><span className="feature-status">PERFORMANCE</span></div><h3>Minecraft memory</h3><p>Set the maximum RAM allocated when Minecraft starts.</p><label htmlFor="nova-ram-setting">MEMORY ALLOCATION</label><select id="nova-ram-setting" value={String(memoryMb)} onChange={e=>setMemoryMb(Number(e.target.value))}><option value="2048">2 GB</option><option value="3072">3 GB</option><option value="4096">4 GB · Default</option><option value="6144">6 GB</option><option value="8192">8 GB</option></select><small>Restart Minecraft for this change to take effect. Leave memory for Windows and other apps.</small></article>
+      <article className="nova-settings-card nova-update-card"><div className="nova-settings-card-head"><span className="nova-settings-icon"><ArrowDownToLine size={19}/></span><span className="feature-status">{updateInfo?.available?"UPDATE AVAILABLE":"SOFTWARE"}</span></div><h3>{updateInfo?.available ? "A new version is ready" : "NOVA updates"}</h3><p>{updateInfo ? (updateInfo.available ? "Version "+updateInfo.latestVersion+" is available. Current version: "+updateInfo.currentVersion+"." : (updateInfo.releasePublished === false ? "No official release has been published yet." : "You're running the latest published version ("+updateInfo.currentVersion+").")) : "Check for the latest official NOVA release."}</p>{updateInfo?.available&&<div className="catalog-note"><b>Release notes</b><p style={{whiteSpace:"pre-wrap",marginTop:8}}>{updateInfo.releaseNotes}</p></div>}{updateError&&<div className="catalog-note error">{updateError}</div>}<div className="nova-settings-actions"><button className="secondary-btn" onClick={onCheckUpdates} disabled={updateBusy}>{updateBusy?"Checking…":"Check for updates"}</button>{updateInfo?.available&&<button className="primary-btn" onClick={onInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Preparing…":"Install update"}</button>}</div><small>{updateInfo ? "CURRENT VERSION "+updateInfo.currentVersion : "UPDATE STATUS NOT CHECKED"}</small></article>
+      <article className="nova-settings-card nova-danger-card"><div className="nova-settings-card-head"><span className="nova-settings-icon"><HardDrive size={19}/></span><span className="feature-status">LOCAL STORAGE</span></div><h3>Application data</h3><p>Remove downloaded modpacks, Minecraft files, saved sign-in data, logs, and NOVA's local settings. The NOVA app itself stays installed.</p>{deleteError&&<div className="catalog-note error" role="alert">{deleteError}</div>}<button className="secondary-btn" onClick={deleteApplicationData} disabled={deleteBusy} style={{borderColor:"rgba(239,92,92,.55)",color:"#ff8b8b"}}>{deleteBusy?"Deleting application data…":"Delete application data"}</button></article>
     </div>
   </section>;
 }
@@ -593,17 +568,11 @@ function PvpPage() {
     ["Direction","Shows the compass direction you're facing."],
     ["Armor Status","Shows remaining durability for each equipped armor piece."]
   ];
-  return <section className="local-instances">
-    <div className="eyebrow">NOVA IN-GAME CLIENT</div>
-    <h2>PvP toolkit</h2>
-    <p>These HUD modules are included in the NOVA Fabric client. Open the in-game menu with <b>Right Shift</b> to switch modules on or off. Changes are saved automatically.</p>
-    <div className="feature-grid">
-      {modules.map(([name,description])=><article className="feature-card" key={name}>
-        <div className="feature-icon purple"><Gamepad2 size={18}/></div>
-        <b>{name}</b><p>{description}</p><span className="feature-status">IN CLIENT BUILD</span>
-      </article>)}
-    </div>
-    <div className="catalog-note">No combat automation, aim assistance, or server-side modifications are included.</div>
+  return <section className="nova-pvp-page">
+    <header className="nova-page-intro"><div><div className="eyebrow">NOVA IN-GAME CLIENT / FABRIC</div><h2>Your PvP HUD</h2><p>A clean set of useful overlays for competitive play. Toggle modules in-game with <b>Right Shift</b>; your choices save automatically.</p></div><div className="nova-pvp-mark"><Gamepad2 size={27}/></div></header>
+    <div className="nova-pvp-summary"><div><span className="nova-pvp-summary-number">06</span><span>AVAILABLE MODULES</span></div><div><span className="nova-pvp-summary-number">RIGHT SHIFT</span><span>IN-GAME MENU</span></div><div><span className="nova-pvp-summary-number">AUTO</span><span>SETTINGS SAVED</span></div></div>
+    <div className="nova-pvp-grid">{modules.map(([name,description],index)=>{const icons=[Gauge,Keyboard,Clock3,MapPin,Compass,Shield];const Icon=icons[index]||Gamepad2;return <article className="nova-pvp-module" key={name}><div className="nova-pvp-module-icon"><Icon size={20}/></div><div className="nova-pvp-module-copy"><span>HUD MODULE · {String(index+1).padStart(2,"0")}</span><h3>{name}</h3><p>{description}</p></div><span className="nova-pvp-module-state"><i/> IN BUILD</span></article>;})}</div>
+    <div className="nova-pvp-footnote"><ShieldCheck size={16}/><span>Quality-of-life HUD only. No combat automation, aim assistance, or server-side modifications.</span></div>
   </section>;
 }
 
