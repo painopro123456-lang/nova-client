@@ -960,3 +960,50 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:800px){.nova-sidebar{width:70px;padding:19px 8px}.nova-brand{justify-content:center;padding:0}.nova-brand-word,.nova-beta,.nova-profile-copy,.nova-profile>svg,.nova-navigation .nav-label,.nova-navigation .nav-item span,.nova-sidebar-status span:last-child,.nova-sidebar-foot,.nova-sidebar-bottom .help-link{display:none}.nova-profile{justify-content:center;padding:8px;margin:20px 0}.nova-navigation .nav-item{justify-content:center;padding:0}.main-area{margin-left:70px;width:calc(100% - 70px)}.nova-topbar{padding:16px 18px}.page-content{padding:20px 18px 36px}.nova-hero{grid-template-columns:1fr}.nova-hero-copy{padding:30px 28px 72px}.nova-hero-visual{position:absolute;inset:0 0 0 40%;opacity:.42;pointer-events:none}.nova-hero-bottom{left:28px;right:20px;gap:12px}.nova-launch-panel{flex-wrap:wrap}.nova-launch-meta{min-width:calc(100% - 70px)}.nova-launch-controls{flex:1}.nova-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.nova-top-status,.nova-welcome-strip>small{display:none}.nova-page-heading h1{font-size:20px}.nova-topbar{height:88px;min-height:88px;padding:14px 12px}.page-content{padding:16px 11px 28px}.nova-hero-copy{padding:26px 19px 78px}.nova-hero-copy h2{font-size:38px}.nova-hero-actions{flex-wrap:wrap}.nova-play-main,.nova-manage-btn{flex:1}.nova-hero-bottom{left:18px;gap:9px;font-size:6px}.nova-hero-bottom span:last-child{display:none}.nova-launch-controls{width:100%}.nova-launch-controls label{flex:1}.nova-launch-controls select{min-width:0;width:100%}.nova-launch-panel .small-play{flex:1}.nova-feature-grid{grid-template-columns:1fr}.nova-feature-tile{min-height:135px}.nova-section-head{align-items:start;gap:10px}.nova-section-head>.text-button{white-space:nowrap;margin-top:16px}.main-footer{padding:15px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+
+/* Purpose-built NOVA world scene and refreshed home composition */
+.nova-side-overline{margin:-11px 12px 9px;color:#6f806f;font-size:8px;letter-spacing:1.8px;font-weight:700}
+.nova-sidebar-premium .nova-brand{margin-bottom:31px}
+.nova-sidebar-premium .nova-profile{margin-bottom:25px}
+.nova-home-premium{gap:0}
+.nova-world-hero{position:relative;isolation:isolate;min-height:420px;display:grid;grid-template-columns:1.04fr .96fr;overflow:hidden;border:1px solid rgba(194,225,164,.2);border-radius:20px;background:linear-gradient(112deg,#18231b 0%,#17241c 50%,#102019 100%);box-shadow:0 28px 75px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06)}
+.nova-world-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 48%,rgba(159,212,99,.18),transparent 42%),linear-gradient(115deg,rgba(211,246,172,.055),transparent 45%)}
+.nova-world-copy{position:relative;z-index:3;padding:45px 0 78px 46px;max-width:610px}
+.nova-world-copy .nova-hero-kicker{color:#c8eaa4}
+.nova-world-copy h2{margin:23px 0 15px;font-size:clamp(44px,4.2vw,62px);line-height:.96;letter-spacing:-3.4px;font-weight:790;color:#f4f7ee}
+.nova-world-copy h2 em{font-style:normal;background:linear-gradient(100deg,#e4f8c5 0%,#b8e67b 60%,#7cc99e 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nova-world-copy>p{max-width:390px;margin:0;color:#adbaac;font-size:11px;line-height:1.85}
+.nova-world-copy .nova-hero-actions{margin-top:25px}
+.nova-world-copy .nova-hero-account{margin-top:19px}
+.nova-world-footer{position:absolute;left:46px;right:46px;bottom:0;height:47px;display:flex;align-items:center;gap:23px;border-top:1px solid rgba(226,244,213,.1);color:#91a292;font-size:7px;letter-spacing:1.15px;z-index:4}
+.nova-world-footer span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nova-world-footer svg{color:#c4e89b}
+.nova-world-scene{position:relative;min-height:365px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,rgba(113,162,100,.04),transparent 62%)}
+.scene-sky-glow{position:absolute;width:350px;height:260px;right:6%;top:3%;border-radius:50%;background:radial-gradient(ellipse,rgba(194,235,143,.22),rgba(112,166,104,.08) 38%,transparent 72%);filter:blur(10px)}
+.scene-sun{position:absolute;width:88px;height:88px;right:24%;top:16%;border-radius:50%;background:linear-gradient(145deg,#eff9c8,#c5e88c 65%,#9acb70);box-shadow:0 0 45px rgba(204,236,150,.24),0 0 120px rgba(168,216,125,.14)}
+.scene-cloud{position:absolute;height:13px;border-radius:20px;background:rgba(215,237,195,.2);filter:blur(1px)}
+.scene-cloud:before,.scene-cloud:after{content:"";position:absolute;bottom:0;border-radius:50%;background:inherit}
+.scene-cloud:before{width:27px;height:22px;left:14px}.scene-cloud:after{width:36px;height:27px;left:34px}
+.scene-cloud-one{width:92px;right:54%;top:24%;opacity:.6}.scene-cloud-two{width:68px;right:8%;top:39%;opacity:.38;transform:scale(.75)}
+.scene-hill{position:absolute;bottom:48px;width:125%;height:170px;clip-path:polygon(0 70%,17% 35%,31% 54%,47% 12%,61% 45%,77% 20%,100% 64%,100% 100%,0 100%)}
+.scene-hill-back{left:-12%;background:linear-gradient(160deg,#557b4e,#314e3b 70%);opacity:.78}
+.scene-hill-front{left:-4%;bottom:22px;height:130px;background:linear-gradient(165deg,#365b3c,#1e3a2b 72%);clip-path:polygon(0 52%,18% 29%,33% 48%,49% 13%,63% 40%,79% 25%,100% 57%,100% 100%,0 100%);opacity:.94}
+.scene-ground{position:absolute;bottom:0;left:0;right:0;height:78px;background:linear-gradient(180deg,#31583a,#1c3829);border-top:1px solid rgba(207,239,166,.18)}
+.scene-ground:before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,rgba(189,228,132,.16) 0 22px,transparent 22px 44px);opacity:.6}
+.scene-block{position:absolute;z-index:3;width:54px;height:54px;transform:rotate(45deg) skew(-8deg,-8deg);border-radius:5px;background:linear-gradient(135deg,#9cc66b,#527d49);box-shadow:10px 13px 25px rgba(0,0,0,.25),inset -9px -9px 0 rgba(20,51,29,.24),inset 5px 5px 0 rgba(222,244,180,.16)}
+.scene-block-one{right:22%;bottom:80px;width:64px;height:64px}
+.scene-block-two{right:8%;bottom:62px;width:39px;height:39px;background:linear-gradient(135deg,#c0d98a,#71965b)}
+.scene-block-three{right:42%;bottom:49px;width:28px;height:28px;background:linear-gradient(135deg,#8cba72,#426c48)}
+.scene-tree{position:absolute;z-index:4;bottom:62px;width:16px;height:85px;background:linear-gradient(90deg,#523c2a,#876043 55%,#493421);box-shadow:5px 8px 13px rgba(0,0,0,.22)}
+.scene-tree i{position:absolute;width:62px;height:58px;left:-23px;top:-45px;background:linear-gradient(145deg,#8fbf62,#426f43);clip-path:polygon(50% 0,100% 45%,79% 45%,100% 100%,0 100%,21% 45%,0 45%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))}
+.scene-tree b{position:absolute;width:46px;height:40px;left:-15px;top:-66px;background:linear-gradient(145deg,#acd777,#5d914e);clip-path:polygon(50% 0,100% 60%,75% 60%,100% 100%,0 100%,25% 60%,0 60%)}
+.scene-tree-one{right:65%;transform:scale(.86)}.scene-tree-two{right:3%;bottom:59px;transform:scale(.65)}
+.scene-caption{position:absolute;right:28px;top:25px;display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(220,244,192,.2);border-radius:8px;background:rgba(13,25,17,.64);color:#d7edbe;font-size:7px;letter-spacing:1.25px;backdrop-filter:blur(10px)}
+.scene-caption span{width:6px;height:6px;border-radius:50%;background:#c9f58b;box-shadow:0 0 10px #c9f58b}
+.scene-coordinate{position:absolute;right:29px;bottom:94px;color:rgba(220,240,203,.52);font:8px ui-monospace,monospace;letter-spacing:1.4px}
+.nova-launch-premium{margin-top:0}
+.nova-feature-premium{margin-bottom:6px}
+@media(max-width:1150px){.nova-world-copy{padding-left:30px}.nova-world-footer{left:30px}.nova-world-scene{min-height:350px}}
+@media(max-width:800px){.nova-world-hero{grid-template-columns:1fr;min-height:425px}.nova-world-copy{padding:32px 28px 80px}.nova-world-scene{position:absolute;inset:0 0 0 35%;opacity:.6;z-index:0;pointer-events:none}.nova-world-copy{z-index:2}.nova-world-footer{left:28px;right:20px;gap:13px}.nova-world-footer span:last-child{display:none}}
+@media(max-width:520px){.nova-world-hero{min-height:455px}.nova-world-copy{padding:28px 19px 88px}.nova-world-copy h2{font-size:40px}.nova-world-footer{left:18px;gap:10px;font-size:6px}.nova-world-footer span:last-child{display:none}.scene-caption{right:12px;top:15px}.scene-coordinate{right:12px}}
