@@ -1337,3 +1337,58 @@ button,input,select,textarea{font-size:inherit}
 .nova-settings-layout .nova-danger-card{grid-column:1/-1}
 @media(max-width:980px){.nova-discovery-page .nova-discovery-hero,.local-instances.nova-instances-page .nova-instances-hero{grid-template-columns:1fr}.nova-discovery-showcase{min-height:190px}.nova-instance-create-panel{min-height:190px}.nova-settings-layout{grid-template-columns:1fr}.nova-settings-rail{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.nova-settings-rail-label,.nova-settings-rail-note{grid-column:1/-1}.nova-settings-rail>a{justify-content:center;font-size:10px}.nova-settings-rail>a svg:last-child{display:none}}
 @media(max-width:720px){.nova-discovery-page .nova-discovery-hero,.local-instances.nova-instances-page .nova-instances-hero{padding:25px 22px;min-height:0}.nova-discovery-page .nova-discovery-hero h2,.local-instances.nova-instances-page .nova-instances-hero h2{font-size:37px}.nova-discovery-showcase{padding:18px}.nova-discovery-page .catalog-section-head{align-items:flex-start;flex-direction:column}.nova-discovery-page .catalog-grid,.local-instances.nova-instances-page .instance-grid{grid-template-columns:1fr}.nova-instance-library-bar{align-items:flex-start;flex-direction:column}.nova-settings-heading{padding:25px 22px}.nova-settings-layout .nova-settings-grid{grid-template-columns:1fr}.nova-settings-layout .nova-danger-card{grid-column:auto}.nova-settings-summary{align-items:flex-start;flex-direction:column}.nova-settings-rail{grid-template-columns:1fr}.nova-settings-rail>a{justify-content:flex-start}.nova-settings-rail-note{display:none}}
+
+
+/* NOVA text readability fix: never clip project names or descriptions. */
+.catalog-page.nova-discovery-page .catalog-grid{
+  align-items:stretch;
+}
+.catalog-page.nova-discovery-page .catalog-card{
+  min-width:0;
+  height:auto;
+  min-height:286px;
+}
+.catalog-page.nova-discovery-page .catalog-card h3{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:0;
+  max-height:none;
+  height:auto;
+  overflow:visible;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  text-overflow:clip;
+  -webkit-line-clamp:unset;
+  -webkit-box-orient:initial;
+  line-height:1.4;
+  letter-spacing:normal;
+}
+.catalog-page.nova-discovery-page .catalog-card>p{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-overflow:clip;
+  -webkit-line-clamp:unset;
+  -webkit-box-orient:initial;
+  line-height:1.6;
+}
+.catalog-page.nova-discovery-page .catalog-meta{
+  flex-wrap:wrap;
+  min-width:0;
+}
+.catalog-page.nova-discovery-page .catalog-meta a{
+  white-space:normal;
+}
+.catalog-page.nova-discovery-page .pack-install-row{
+  margin-top:14px;
+}
