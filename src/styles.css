@@ -1246,3 +1246,77 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(151,194,95,.10),transpa
  .local-instances.nova-instances-page .instance-card{align-items:flex-start;flex-wrap:wrap}
  .local-instances.nova-instances-page .instance-card-actions{width:100%;padding-left:80px}
 }
+
+
+/* NOVA v0.1.326 — restore readable, consistent typography throughout the app.
+   The previous redesign used 6–11px text for most interface copy, making the
+   whole interface look compressed. Keep small utility labels small, but legible. */
+:root{font-size:14px}
+body,.app-shell{font-size:14px}
+button,input,select,textarea{font-size:inherit}
+.nova-sidebar .nova-profile-copy b{font-size:12px}
+.nova-sidebar .nova-profile-copy span{font-size:11px}
+.nova-brand-word span{font-size:9px;letter-spacing:1.35px}
+.nova-navigation .nav-label,.nova-side-overline{font-size:9px;letter-spacing:1.45px}
+.nova-navigation .nav-item{font-size:13px}
+.nova-sidebar-status,.nova-sidebar-bottom .help-link{font-size:11px}
+.nova-sidebar-foot{font-size:9px;letter-spacing:1px}
+.nova-page-heading .eyebrow{font-size:9px;letter-spacing:1.45px}
+.nova-page-heading h1{font-size:26px}
+.nova-page-heading p{font-size:12px;line-height:1.5}
+.nova-top-status{font-size:9px;letter-spacing:1.1px}
+.nova-welcome-strip{font-size:10px;letter-spacing:1.15px}
+.nova-welcome-strip small{font-size:9px;letter-spacing:1px}
+.nova-hero-kicker{font-size:10px;letter-spacing:1.35px}
+.nova-world-copy>p,.nova-hero-copy>p{font-size:14px;line-height:1.75}
+.nova-world-copy .nova-hero-actions button,.nova-hero-actions button{font-size:12px}
+.nova-hero-account{font-size:11px}
+.nova-world-footer{font-size:9px;letter-spacing:.75px}
+.scene-caption{font-size:9px;letter-spacing:.9px}
+.scene-coordinate{font-size:9px;letter-spacing:.8px}
+.nova-section-head .eyebrow{font-size:9px;letter-spacing:1.35px}
+.nova-section-head h2{font-size:23px}
+.nova-section-head p{font-size:12px;line-height:1.5}
+.nova-section-head>.text-button,.text-button{font-size:12px}
+.nova-launch-meta>span{font-size:9px;letter-spacing:1.2px}
+.nova-launch-meta b{font-size:14px}
+.nova-launch-meta small{font-size:11px}
+.nova-launch-controls label{font-size:9px;letter-spacing:1px}
+.nova-launch-controls select{font-size:11px}
+.nova-launch-panel .small-play{font-size:11px}
+.nova-feature-tile b{font-size:14px}
+.nova-feature-tile p{font-size:11px;line-height:1.6}
+.nova-feature-tile>small{font-size:9px;letter-spacing:1px}
+.main-footer{font-size:9px;letter-spacing:.8px}
+.catalog-page,.local-instances,.nova-settings-page,.nova-pvp-page{font-size:14px}
+.catalog-page .eyebrow,.local-instances .eyebrow{font-size:10px}
+.catalog-page .catalog-section-head h3,.local-instances .section-heading h2{font-size:22px}
+.catalog-page .catalog-section-head p,.catalog-page .catalog-card>p{font-size:12px;line-height:1.6}
+.catalog-page .catalog-card h3{font-size:15px;line-height:1.35}
+.catalog-page .catalog-meta{font-size:10px}
+.catalog-page .project-source{font-size:9px;letter-spacing:.08em}
+.catalog-page .provider-choice{font-size:12px}
+.catalog-page .catalog-search input{font-size:13px}
+.catalog-page .catalog-results-label{font-size:10px;letter-spacing:.1em}
+.local-instances .instance-card-copy>b{font-size:15px}
+.local-instances .instance-card-copy>span{font-size:11px;line-height:1.5}
+.nova-page-intro h2{font-size:32px}
+.nova-page-intro p{font-size:14px;line-height:1.65}
+.nova-settings-card h3{font-size:19px}
+.nova-settings-card>p{font-size:13px;line-height:1.65}
+.nova-settings-card small{font-size:12px;line-height:1.6}
+.nova-pvp-module-copy h3{font-size:16px}
+.nova-pvp-module-copy p{font-size:13px;line-height:1.55}
+.pack-version-dialog>p,.pack-version-dialog-top p{font-size:13px;line-height:1.6}
+.pack-version-label,.pack-version-list-heading{font-size:10px;letter-spacing:.9px}
+.install-progress-detail{font-size:13px;line-height:1.6}
+.install-progress-steps>div{font-size:12px}
+.install-progress-error{font-size:13px;line-height:1.55}
+.nova-download-toast-heading b{font-size:13px}
+.nova-download-toast-heading span,.nova-download-toast-foot,.nova-download-toast-foot button,.nova-download-toast-details{font-size:11px;line-height:1.55}
+@media(max-width:520px){
+ .nova-world-copy>p,.nova-hero-copy>p{font-size:13px}
+ .nova-world-footer{font-size:8px}
+ .nova-feature-tile p{font-size:12px}
+ .nova-launch-meta b{font-size:13px}
+}
