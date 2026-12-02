@@ -222,16 +222,11 @@ function Catalog({ packs, active, memoryMb, signedIn, installDialog, setInstallD
     finally{setInstallingId("");}
   };
 
-  return <section className="catalog-page">
-    <div className="catalog-hero">
-      <div className="catalog-hero-copy">
-        <div className="eyebrow"><span className="live-indicator"/> NOVA DISCOVERY / {packs?"MODPACKS":"MODS"}</div>
-        <h2>{packs?"A whole new world.":"Make Minecraft yours."}</h2>
-        <p>{packs?"Find complete experiences built by the community.":"Discover the tools, visuals and quality-of-life upgrades you want."}</p>
-        <div className="catalog-hero-meta"><span><Sparkles size={13}/> Community-powered</span><span><ShieldCheck size={13}/> Source-linked projects</span></div>
-      </div>
-      <div className="catalog-hero-art" aria-hidden="true"><div className="catalog-art-orbit orbit-a"/><div className="catalog-art-orbit orbit-b"/><div className="catalog-art-cube"><Blocks size={43}/></div><div className="catalog-art-star"><Sparkles size={18}/></div></div>
-    </div>
+  return <section className={"catalog-page nova-discovery-page "+(packs?"is-modpacks":"is-mods")}>
+    <header className="nova-discovery-hero">
+      <div className="nova-discovery-copy"><div className="eyebrow"><span className="live-indicator"/> NOVA DISCOVERY / {packs?"MODPACKS":"MODS"}</div><h2>{packs?"Find your next adventure.":"Build your perfect Minecraft."}</h2><p>{packs?"Explore complete experiences from the Minecraft community.":"Discover performance upgrades, utilities, visuals, and quality-of-life improvements."}</p><div className="nova-discovery-tags"><span><Sparkles size={13}/> Community curated</span><span><ShieldCheck size={13}/> Trusted sources</span></div></div>
+      <div className="nova-discovery-art" aria-hidden="true"><div className="nova-discovery-orbit orbit-one"/><div className="nova-discovery-orbit orbit-two"/><div className="nova-discovery-cube"><Blocks size={43}/></div><Sparkles className="nova-discovery-spark" size={20}/></div>
+    </header>
     <div className="catalog-section-head">
       <div><div className="eyebrow">THE LIBRARY</div><h3>Explore {packs?"modpacks":"mods"}</h3><p>Search across trusted community platforms.</p></div>
       <div className="catalog-provider" role="group" aria-label="Catalog provider">
@@ -434,8 +429,8 @@ function LocalInstances({ versions, memoryMb, setPage, launchState, setLaunchSta
     catch(e){setAction(typeof e==="string"?e:(e.message||"Could not delete this instance."));}
   };
   const installedPacks=Object.entries(packs);
-  return <section className="local-instances">
-    <div className="instances-topline"><div><div className="eyebrow">YOUR GAME LIBRARY</div><h2>Your modpacks</h2><p>Open a pack to launch it, manage its mods, or view its logs.</p></div><button className="primary-btn custom-instance-trigger" onClick={()=>setShowCustom(true)}><Plus size={15}/> Custom instance</button></div>
+  return <section className="local-instances nova-instances-page">
+    <header className="nova-instances-hero"><div><div className="eyebrow">YOUR GAME LIBRARY / LOCAL PROFILES</div><h2>Every setup, in one place.</h2><p>Launch, organize, and manage your Minecraft instances and modpacks.</p><div className="nova-instance-metrics"><span><b>{installedPacks.length+items.length}</b> TOTAL PROFILES</span><span><b>{installedPacks.length}</b> MODPACKS</span><span><b>{items.length}</b> CUSTOM</span></div></div><button className="primary-btn custom-instance-trigger" onClick={()=>setShowCustom(true)}><Plus size={15}/> Create instance</button></header>
     {installedPacks.length>0&&<><div className="section-heading"><div><div className="eyebrow">MODPACK LIBRARY</div><h2>Installed modpacks</h2></div><span className="instance-count">{installedPacks.length} PACK{installedPacks.length===1?"":"S"}</span></div><div className="instance-grid">{installedPacks.map(([id,pack])=><article key={id} className="instance-card" role="button" tabIndex={0} onClick={()=>{setSelectedInstance(pack);setSelectedInstanceTab("content");openInstancePanel(pack,"content");}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSelectedInstance(pack);setSelectedInstanceTab("content");openInstancePanel(pack,"content");}}} style={{cursor:"pointer"}}>
       <div className="instance-card-art">{pack.iconUrl?<img src={pack.iconUrl} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none";}}/>:<Box size={30}/>}</div>
       <div className="instance-card-copy"><div className="instance-card-kicker">MODPACK · {pack.source}</div><b>{pack.name}</b><span>Minecraft {pack.minecraftVersion} · {pack.loader}{pack.loaderVersion?" "+pack.loaderVersion:""}</span></div>
