@@ -1088,3 +1088,62 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(151,194,95,.10),transpa
 .nova-pvp-footnote{display:flex;align-items:center;gap:10px;margin-top:17px;padding:14px 16px;border:1px solid rgba(190,220,168,.11);border-radius:13px;background:rgba(22,33,26,.68);color:#a7b6a3;font-size:11px}
 .nova-pvp-footnote svg{flex:0 0 auto;color:#c5e99a}
 @media(max-width:760px){.nova-settings-grid,.nova-pvp-grid{grid-template-columns:1fr}.nova-danger-card{grid-column:auto}.nova-page-intro{padding:21px;align-items:flex-start}.nova-settings-mark,.nova-pvp-mark{width:48px;height:48px;flex-basis:48px}.nova-pvp-summary{grid-template-columns:1fr}.nova-pvp-module{align-items:flex-start;flex-wrap:wrap}.nova-pvp-module-state{margin-left:61px}}
+
+
+/* NOVA discovery and instance workspace redesign */
+.nova-discovery-page{max-width:1280px;margin:0 auto;padding-bottom:32px}
+.nova-discovery-hero,.nova-instances-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:230px;margin:6px 0 30px;padding:32px 36px;border:1px solid rgba(190,220,168,.16);border-radius:23px;background:radial-gradient(ellipse at 88% 40%,rgba(164,211,102,.13),transparent 35%),linear-gradient(115deg,#1b2a20 0%,#14221b 58%,#101b16 100%);box-shadow:0 20px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045)}
+.nova-discovery-copy,.nova-instances-hero>div{position:relative;z-index:2;max-width:680px}
+.nova-discovery-hero .eyebrow,.nova-instances-hero .eyebrow{display:flex;align-items:center;gap:8px;color:#c4e99a;font-size:9px;font-weight:850;letter-spacing:.17em}
+.nova-discovery-hero h2,.nova-instances-hero h2{margin:14px 0 9px;color:#f0f6eb;font-size:clamp(27px,3.2vw,39px);font-weight:850;letter-spacing:-.055em;line-height:1.08}
+.nova-discovery-hero p,.nova-instances-hero p{max-width:560px;margin:0;color:#aab9a8;font-size:13px;line-height:1.7}
+.nova-discovery-tags{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px}
+.nova-discovery-tags span{display:flex;align-items:center;gap:7px;color:#b9c9b4;font-size:10px}
+.nova-discovery-tags svg{color:#c7e99b}
+.nova-discovery-art{position:absolute;right:5%;top:0;width:300px;height:100%;display:grid;place-items:center;opacity:.9;pointer-events:none}
+.nova-discovery-orbit{position:absolute;width:190px;height:120px;border:1px solid rgba(195,226,161,.22);border-radius:50%;transform:rotate(-26deg)}
+.nova-discovery-orbit.orbit-two{width:240px;height:160px;transform:rotate(34deg);border-color:rgba(195,226,161,.12)}
+.nova-discovery-cube{width:94px;height:94px;display:grid;place-items:center;border:1px solid rgba(214,240,187,.32);border-radius:27px;color:#e0f2c6;background:linear-gradient(145deg,#66895b,#243b2c);box-shadow:0 0 55px rgba(157,211,103,.19),inset 0 1px rgba(255,255,255,.2);transform:rotate(-9deg)}
+.nova-discovery-spark{position:absolute;right:35px;top:42px;color:#d5eeaf}
+.nova-discovery-page .catalog-section-head{align-items:center;margin:0 0 15px;padding:0 2px}
+.nova-discovery-page .catalog-section-head h3{margin:5px 0;font-size:20px;letter-spacing:-.04em;color:#edf4e9}
+.nova-discovery-page .catalog-section-head p{font-size:11px;color:#94a391}
+.nova-discovery-page .catalog-provider{padding:4px;border-radius:12px;background:#101a14;border:1px solid rgba(190,220,168,.14)}
+.nova-discovery-page .provider-choice{border-radius:9px;padding:9px 14px;font-size:10px;color:#94a391}
+.nova-discovery-page .provider-choice.selected{background:linear-gradient(135deg,rgba(184,232,89,.17),rgba(95,163,112,.1));color:#e0f3c4;box-shadow:inset 0 0 0 1px rgba(184,232,89,.22)}
+.nova-discovery-page .catalog-search-row{gap:12px;margin:18px 0 14px}
+.nova-discovery-page .catalog-search{height:50px;border-radius:13px;background:rgba(17,28,21,.94);border:1px solid rgba(190,220,168,.15);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.nova-discovery-page .catalog-search:focus-within{border-color:rgba(184,232,89,.55);box-shadow:0 0 0 3px rgba(184,232,89,.08)}
+.nova-discovery-page .catalog-source-pill{height:38px;border-radius:10px;background:rgba(25,39,29,.8);border-color:rgba(190,220,168,.12);color:#a7b69f}
+.nova-discovery-page .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.nova-discovery-page .catalog-card{position:relative;min-height:220px;padding:17px;border-radius:17px;border:1px solid rgba(190,220,168,.13);background:linear-gradient(150deg,rgba(27,41,31,.96),rgba(16,26,20,.98));box-shadow:0 12px 32px rgba(0,0,0,.13);transition:transform .18s,border-color .18s,box-shadow .18s}
+.nova-discovery-page .catalog-card:hover{transform:translateY(-3px);border-color:rgba(184,232,89,.3);box-shadow:0 18px 38px rgba(0,0,0,.22)}
+.nova-discovery-page .project-card-top img,.nova-discovery-page .project-card-top .catalog-placeholder{width:48px;height:48px;border-radius:13px;border:1px solid rgba(190,220,168,.15)}
+.nova-discovery-page .project-source{color:#b9d68e;font-size:8px;letter-spacing:.12em}
+.nova-discovery-page .project-rank{color:#71836f}
+.nova-discovery-page .catalog-card h3{margin:16px 0 7px;font-size:14px;color:#edf4e9;letter-spacing:-.025em}
+.nova-discovery-page .catalog-card>p{height:48px;font-size:10.5px;line-height:1.6;color:#9eae9b}
+.nova-discovery-page .catalog-meta{border-top:1px solid rgba(190,220,168,.09);color:#9cae99}
+.nova-discovery-page .catalog-meta a{color:#c9ed9d}
+.nova-discovery-page .pack-install-row .primary-btn{width:100%;justify-content:center;min-height:38px;border-radius:10px}
+.nova-discovery-page .catalog-pagination{margin-top:25px;padding-top:15px;border-top:1px solid rgba(190,220,168,.1)}
+.nova-instances-page{max-width:1280px;margin:0 auto;padding-bottom:35px}
+.nova-instances-hero{min-height:220px;margin:6px 0 30px}
+.nova-instances-hero h2{max-width:560px}
+.nova-instances-hero .custom-instance-trigger{position:relative;z-index:3;white-space:nowrap;min-height:43px;padding:0 17px;border-radius:11px}
+.nova-instance-metrics{display:flex;flex-wrap:wrap;gap:23px;margin-top:23px}
+.nova-instance-metrics span{display:flex;align-items:center;gap:7px;color:#91a28d;font-size:9px;font-weight:800;letter-spacing:.1em}
+.nova-instance-metrics b{color:#e1f1d1;font-size:15px;letter-spacing:-.03em}
+.nova-instances-page .section-heading{margin:28px 0 14px;align-items:end}
+.nova-instances-page .section-heading h2{font-size:19px;letter-spacing:-.04em;color:#eaf2e5}
+.nova-instances-page .instance-count{padding:7px 10px;border:1px solid rgba(190,220,168,.13);border-radius:9px;background:rgba(26,40,29,.75);font-size:9px;letter-spacing:.1em}
+.nova-instances-page .instance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.nova-instances-page .instance-card{min-height:92px;padding:15px;border-radius:16px;border:1px solid rgba(190,220,168,.13);background:linear-gradient(140deg,rgba(27,41,31,.96),rgba(16,26,20,.98));box-shadow:0 10px 28px rgba(0,0,0,.12);transition:transform .18s,border-color .18s}
+.nova-instances-page .instance-card:hover{transform:translateY(-2px);border-color:rgba(184,232,89,.3)}
+.nova-instances-page .instance-card-art{width:58px;height:58px;border-radius:14px;background:linear-gradient(145deg,#3b583d,#1d3325)!important;color:#d6edb7!important}
+.nova-instances-page .instance-card-kicker{color:#b6d88e;font-size:8px;letter-spacing:.12em}
+.nova-instances-page .instance-card-copy>b{font-size:13px;color:#edf4e9}
+.nova-instances-page .instance-card-copy>span{font-size:10px;color:#9cab98}
+.nova-instances-page>.catalog-note{padding:20px;border-radius:15px;border:1px dashed rgba(190,220,168,.2);background:rgba(23,36,26,.55);color:#aab9a5}
+@media(max-width:900px){.nova-discovery-page .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nova-discovery-art{right:-65px;opacity:.45}}
+@media(max-width:720px){.nova-discovery-hero,.nova-instances-hero{padding:24px;min-height:unset;align-items:flex-start;flex-direction:column}.nova-discovery-art{right:-120px;opacity:.24}.nova-instances-hero .custom-instance-trigger{align-self:flex-start}.nova-instances-page .instance-grid{grid-template-columns:1fr}.nova-discovery-page .catalog-grid{grid-template-columns:1fr}.nova-discovery-page .catalog-section-head{align-items:flex-start;flex-direction:column}.nova-discovery-page .catalog-search-row{align-items:stretch;flex-direction:column}.nova-discovery-page .catalog-source-pill{align-self:flex-start}}
