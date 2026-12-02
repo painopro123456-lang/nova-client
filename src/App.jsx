@@ -5,7 +5,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import {
   Activity, ArrowDownToLine, ArrowUpRight, Bell, Blocks, Box, CheckCircle2, Square,
-  ChevronDown, CircleHelp, Compass, Cpu, Gamepad2, Gauge, HardDrive,
+  ChevronDown, CircleHelp, Compass, Cpu, Gamepad2, Gauge, HardDrive, Keyboard, Clock3, MapPin, Shield,
   Layers3, LayoutDashboard, Monitor, Moon, MoreHorizontal, Play, Plus,
   Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Users, Package, ScrollText,
   WandSparkles, Wifi, X, Folder, Globe, Share2, Eye, Wrench, RefreshCw, FileText, Clock, Trash2
