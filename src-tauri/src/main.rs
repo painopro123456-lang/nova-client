@@ -501,14 +501,16 @@ async fn install_update_inner(app: tauri::AppHandle) -> Result<(), String> {
     let installer = std::env::temp_dir().join(format!("NOVA-Client-Setup-{}.exe", std::process::id()));
     std::fs::write(&installer, &bytes).map_err(|e| format!("Could not save the NOVA installer: {e}"))?;
 
-    // Open the real Windows installer normally. The user sees the standard
-    // installer wizard and confirms the update; no PowerShell helper or
-    // detached silent-install script is involved.
-    updater_log("Opening the NOVA installer. NOVA will close so the installer can update its files.");
+    // The Tauri NSIS installer upgrades the existing per-user installation
+    // in place when launched with /S. It keeps the install directory and the
+    // user's AppData (accounts, instances, worlds, mods, and settings) intact.
+    // Do not invoke an uninstall command or remove the application data folder.
+    updater_log("Launching the signed-official NOVA NSIS installer in silent in-place upgrade mode.");
     std::process::Command::new(&installer)
+        .arg("/S")
         .spawn()
-        .map_err(|e| format!("Could not open the NOVA installer: {e}"))?;
-    tokio::time::sleep(Duration::from_millis(500)).await;
+        .map_err(|e| format!("Could not start the NOVA in-place updater: {e}"))?;
+    tokio::time::sleep(Duration::from_millis(900)).await;
     app.exit(0);
     Ok(())
 }
