@@ -1,11 +1,6 @@
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f4fa;background:#090b12;font-synthesis:none;text-rendering:optimizeLegibility;font-smooth:always;font-optical-sizing:auto;font-weight:400;--muted:#85889c;--line:rgba(255,255,255,.075);--panel:#111420;--violet:#9272ff;--cyan:#75d7ef}*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 75% -20%,rgba(100,78,190,.14),transparent 38%),#090b12}button,select{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh;display:flex}.sidebar{width:244px;flex-shrink:0;border-right:1px solid var(--line);background:rgba(11,13,21,.88);padding:27px 17px 18px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 28px}.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#a58aff,#5e4bba);box-shadow:0 5px 24px #8b6cff44;color:white}.brand b{display:block;font-size:15px;letter-spacing:2.7px}.brand span:not(.build-tag){display:block;font-size:8px;letter-spacing:2.8px;color:#999bb0;margin-top:2px}.build-tag{font-size:8px;letter-spacing:1px;color:#b8a9ff;border:1px solid #8770dd55;border-radius:5px;padding:4px 5px;margin-left:auto}.profile-card{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid var(--line);background:#ffffff05;border-radius:10px;margin-bottom:29px}.avatar,.top-avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#26233a;color:#c4b4ff;font-weight:700}.profile-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.profile-copy b{font-size:11px}.profile-copy span{font-size:10px;color:var(--muted)}.profile-card>svg{color:#777b90}.nav-group{margin-bottom:25px}.nav-label,.eyebrow{font-size:9px;letter-spacing:1.65px;color:#777b91;font-weight:700}.nav-label{padding:0 11px 10px}.nav-item{width:100%;display:flex;align-items:center;gap:12px;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:#9699ac;font-size:12px;text-align:left;margin:2px 0;transition:.18s}.nav-item:hover{background:#ffffff08;color:#fff}.nav-item.active{color:#e8e1ff;background:linear-gradient(90deg,#8b6cff24,#8b6cff09);box-shadow:inset 2px 0 #9a80ff}.nav-item.active svg{color:#ad98ff}.nav-dot{width:5px;height:5px;border-radius:50%;background:#8e78ed;margin-left:auto}.sidebar-bottom{margin-top:auto}.status-line{display:flex;align-items:center;gap:8px;color:#85899d;font-size:10px;padding:11px 10px}.status-pulse{width:6px;height:6px;background:#7bdbb1;border-radius:50%;box-shadow:0 0 10px #7bdbb177}.help-link{display:flex;align-items:center;gap:9px;padding:10px;border:0;background:none;color:#9a9db0;font-size:11px}.sidebar-foot{border-top:1px solid var(--line);padding:17px 10px 0;margin-top:12px;font-size:8px;letter-spacing:1.2px;color:#73768b}.sidebar-foot span{float:right;letter-spacing:0}.main-area{margin-left:244px;width:calc(100% - 244px);min-height:100vh;display:flex;flex-direction:column}.topbar{height:116px;padding:29px 48px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.topbar h1{font-size:23px;letter-spacing:-.7px;margin:7px 0 3px;font-weight:650}.topbar p{font-size:11px;color:var(--muted);margin:0}.top-actions{display:flex;align-items:center;gap:12px}.icon-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:#ffffff04;color:#a4a6b7;border-radius:9px;position:relative}.icon-btn i{position:absolute;width:5px;height:5px;border-radius:50%;background:#a88dff;right:7px;top:7px}.top-avatar{width:32px;height:32px;border-radius:50%;font-size:11px}.page-content{width:min(1080px,100%);padding:31px 48px 30px;margin:0 auto;flex:1}.hero-panel{min-height:315px;position:relative;overflow:hidden;border:1px solid #a48aff27;border-radius:15px;background:linear-gradient(110deg,#171526 0%,#171729 49%,#111a2a 100%);padding:35px 38px}.hero-glow{position:absolute;width:430px;height:360px;border-radius:50%;right:2%;top:-48%;background:#7c65e622;filter:blur(60px)}.hero-content{position:relative;z-index:2;max-width:480px}.hero-kicker{display:flex;align-items:center;gap:8px;color:#b8a9ff;font-size:8px;letter-spacing:1.4px;font-weight:700}.kicker-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#8d75e729}.hero-content h2{font-size:43px;line-height:1.02;letter-spacing:-2.1px;margin:17px 0 12px;font-weight:720}.hero-content h2 em{font-style:normal;color:#a995ff}.hero-content>p{font-size:11px;color:#a5a5b8;line-height:1.7;max-width:340px}.hero-actions{display:flex;gap:10px;margin-top:21px}.primary-btn,.secondary-btn,.small-play{height:37px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;padding:0 14px;font-size:10px;font-weight:650;transition:.2s}.primary-btn{border:1px solid #a18aff;background:linear-gradient(120deg,#9b81ff,#765fe0);color:white;box-shadow:0 5px 20px #8a6aff25}.primary-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.primary-btn:disabled,.small-play:disabled{opacity:.65;cursor:default}.secondary-btn{background:#ffffff08;border:1px solid #ffffff19;color:#d0cddd}.secondary-btn:hover{background:#ffffff12}.hero-foot{display:flex;gap:17px;margin-top:24px;color:#85859e;font-size:9px}.hero-foot span{display:flex;align-items:center;gap:6px}.orbit-art{position:absolute;right:7%;top:8%;width:320px;height:270px;display:grid;place-items:center}.orbit-ring{position:absolute;border:1px solid #a28cff2b;border-radius:50%;transform:rotate(-24deg)}.ring-one{width:250px;height:150px}.ring-two{width:205px;height:230px;transform:rotate(52deg);border-color:#7dd8ed26}.orbit-core{width:112px;height:112px;border-radius:35px;display:grid;place-items:center;color:#c8baff;background:radial-gradient(circle at 30% 25%,#7664b5,#282442 72%);border:1px solid #c2b2ff48;box-shadow:0 0 65px #8b6aff4d, inset 0 0 25px #d4c7ff19;transform:rotate(-12deg)}.orbit-chip{position:absolute;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffff19;background:#171a2acc;backdrop-filter:blur(12px);border-radius:8px;font-size:8px;letter-spacing:.7px;color:#c9c3df}.chip-one{top:29px;right:7px}.chip-two{bottom:25px;left:5px}.hero-index{position:absolute;right:23px;bottom:19px;font-size:10px;color:#b9aaff}.hero-index span{color:#67687e}.section-heading{display:flex;align-items:end;justify-content:space-between;margin:27px 0 13px}.section-heading h2{font-size:16px;margin:5px 0 0;letter-spacing:-.3px}.text-button{display:flex;align-items:center;gap:7px;background:none;border:0;color:#aa99f5;font-size:10px}.quick-card{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);background:#11141f;border-radius:11px}.minecraft-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#25263a;color:#b5a3ff}.quick-info{display:flex;flex-direction:column;gap:5px;flex:1}.quick-info b{font-size:11px}.quick-info span{font-size:9px;color:var(--muted)}.version-select{display:flex;flex-direction:column;gap:4px;margin-right:10px}.version-select label{font-size:7px;letter-spacing:1px;color:#777b91}.version-select select{background:#1a1d2b;border:1px solid #ffffff14;color:#ddd9ed;border-radius:6px;padding:6px 22px 6px 8px;font-size:10px}.small-play{height:33px;background:#eeeaff;color:#29213f;border:0;padding:0 13px}.small-play:hover{background:white}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.feature-card{min-height:135px;padding:15px;border:1px solid var(--line);background:#10131d;border-radius:10px}.feature-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;margin-bottom:12px}.feature-icon.purple{background:#8d6aff20;color:#b19cff}.feature-icon.blue{background:#5ba9db1d;color:#83c9f2}.feature-icon.green{background:#61c89b19;color:#7bd9b1}.feature-card>b{font-size:10px}.feature-card p{font-size:9px;line-height:1.55;color:#9295a8;margin:6px 0 9px}.feature-status{font-size:7px;letter-spacing:1px;color:#a28df5}.main-footer{display:flex;justify-content:space-between;padding:17px 48px;border-top:1px solid var(--line);color:#64687c;font-size:8px;letter-spacing:1.1px}.main-footer span:last-child{display:flex;align-items:center;gap:6px}.main-footer svg{color:#9e88ff}.empty-state{min-height:510px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.empty-icon{width:60px;height:60px;display:grid;place-items:center;border:1px solid #a18aff40;border-radius:18px;background:#8b72ff15;color:#b8a5ff;margin-bottom:22px;box-shadow:0 0 45px #8767ff13}.empty-state h2{font-size:26px;letter-spacing:-.8px;margin:10px 0}.empty-state>p{max-width:390px;font-size:11px;line-height:1.7;color:#9a9caf}.empty-note{display:flex;align-items:center;gap:9px;margin:20px 0 22px;padding:11px 14px;background:#ffffff05;border:1px solid var(--line);border-radius:8px;color:#a4a6b7;font-size:10px}.note-mark{color:#a995ff}@media(max-width:1050px){.orbit-art{right:-5%;opacity:.65}.page-content{padding-left:30px;padding-right:30px}.topbar{padding-left:30px;padding-right:30px}}@media(max-width:760px){.sidebar{width:66px;padding:20px 8px}.brand{padding:0 8px 28px}.brand>div:nth-child(2),.brand-tag,.build-tag,.profile-card,.nav-label,.nav-item span,.sidebar-bottom{display:none}.nav-item{justify-content:center;padding:12px 0}.nav-item svg{width:19px;height:19px}.main-area{margin-left:66px;width:calc(100% - 66px)}.topbar{height:100px;padding:20px}.page-content{padding:20px}.hero-panel{padding:25px;min-height:330px}.hero-content{max-width:100%}.hero-content h2{font-size:36px}.orbit-art{right:-125px;top:100px;opacity:.22}.hero-foot{flex-direction:column;gap:7px}.feature-grid{grid-template-columns:1fr}.quick-card{flex-wrap:wrap}.quick-info{min-width:130px}.version-select{margin-left:55px}.main-footer{padding:15px 20px;font-size:7px}}@media(max-width:430px){.top-actions{gap:6px}.topbar h1{font-size:19px}.hero-content h2{font-size:32px}.hero-actions{flex-wrap:wrap}.version-select{margin-left:0}.quick-card{gap:9px}.main-footer span:last-child{display:none}}
-
 .topbar{-webkit-user-select:none;user-select:none}.topbar [data-tauri-drag-region]{cursor:default;-webkit-app-region:drag}.top-actions,.window-controls,.window-controls button{-webkit-app-region:no-drag}.window-controls{display:flex;align-items:center;gap:3px;margin-left:8px;padding-left:9px;border-left:1px solid var(--line)}.window-controls button{width:29px;height:27px;display:grid;place-items:center;border:0;border-radius:5px;background:transparent;color:#a6a8b8;font-size:15px}.window-controls button:hover{background:#ffffff12;color:#fff}.window-controls button.close-window:hover{background:#d94e5b;color:white}.window-controls button span{line-height:1}
-
-
 .catalog-page,.local-instances{padding:8px 0}.catalog-page h2,.local-instances h2{font-size:25px;letter-spacing:-.8px;margin:10px 0 5px}.catalog-page>p,.local-instances>p{font-size:11px;color:var(--muted);margin:0 0 22px;line-height:1.6}.catalog-search{height:44px;display:flex;align-items:center;gap:11px;padding:0 14px;border:1px solid var(--line);background:#11141f;border-radius:9px;color:#999bb0;margin:20px 0}.catalog-search input,.instance-create input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#f4f4fa;font:inherit;font-size:11px}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.catalog-card{min-width:0;padding:14px;border:1px solid var(--line);background:#11141f;border-radius:10px}.catalog-card>img,.catalog-placeholder{width:38px;height:38px;border-radius:9px;object-fit:cover}.catalog-placeholder{display:grid;place-items:center;background:#28243d;color:#b5a3ff}.catalog-card h3{font-size:12px;margin:12px 0 5px}.catalog-card>p{height:42px;overflow:hidden;font-size:9px;line-height:1.55;color:#9295a8;margin:0}.catalog-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:8px;color:#888ba0}.catalog-meta a{color:#b7a6ff;text-decoration:none;white-space:nowrap}.catalog-note{padding:20px;border:1px solid var(--line);border-radius:9px;color:#a5a7b8;font-size:10px;margin:12px 0}.catalog-note.error{color:#f0a2a8}.instance-create{display:flex;gap:10px;padding:14px;border:1px solid var(--line);background:#11141f;border-radius:10px;margin:20px 0}.instance-create input{padding:0 8px}.instance-create select{background:#1a1d2b;border:1px solid #ffffff14;color:#ddd9ed;border-radius:6px;padding:0 8px;font-size:10px}.instance-entry{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#11141f;border-radius:9px;margin:9px 0}.delete-entry{border:1px solid #d76e7840;background:transparent;color:#e08e97;border-radius:6px;padding:7px 10px;font-size:9px}.delete-entry:hover{background:#d76e7817}@media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.catalog-grid{grid-template-columns:1fr}.instance-create{flex-wrap:wrap}.instance-create input{min-width:100%;height:30px}.instance-create select{height:32px}}
-
-
 /* Catalog source switcher and CurseForge credentials */
 .catalog-toolbar{display:flex;align-items:center;justify-content:flex-start;margin:16px 0 12px}
 .catalog-provider{display:inline-flex;gap:4px;padding:4px;background:#11141f;border:1px solid var(--line);border-radius:9px}
@@ -17,15 +12,12 @@
 .curseforge-key input{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:#10121c;color:#f4f4fa;font:inherit;font-size:10px;outline:none}
 .curseforge-key input:focus{border-color:#9b83ff88}
 .curseforge-key span{font-size:8px;color:#888ba0}
-
 .key-saved-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .key-saved-row>span{display:flex;align-items:center;gap:7px;color:#83d8b3;font-size:10px}
 .key-save-button{align-self:flex-start;height:32px}
 .catalog-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;color:#8f92a6;font-size:9px}
 .catalog-pagination .secondary-btn{height:30px}
 .catalog-pagination .secondary-btn:disabled{opacity:.4;cursor:default}
-
-
 /* NOVA visual refresh — discovery and global surfaces */
 :root{--muted:#9297ad;--line:rgba(180,188,225,.105);--panel:#121625;--violet:#a28cff;--cyan:#80d9ed}
 body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transparent 42%),radial-gradient(ellipse at 5% 100%,rgba(48,100,137,.08),transparent 38%),#080a11}
@@ -105,13 +97,8 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .instance-create,.instance-entry{border-radius:12px}
 @media(max-width:950px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-hero-art{right:-1%;opacity:.5}}
 @media(max-width:650px){.catalog-hero{min-height:205px;padding:23px}.catalog-hero h2{font-size:26px;max-width:280px}.catalog-hero-art{right:-120px;opacity:.25}.catalog-section-head{align-items:flex-start;flex-direction:column}.catalog-search-row{align-items:stretch;flex-direction:column}.catalog-source-pill{align-self:flex-start;height:29px}.catalog-grid{grid-template-columns:1fr}.catalog-card{min-height:175px}.key-input-row{flex-direction:column}.key-save-button{align-self:flex-start}.catalog-hero-meta{gap:11px;flex-wrap:wrap}}
-
-
 .launch-message{max-width:560px;margin:13px 0 0;padding:10px 12px;border:1px solid #9d86ff35;border-radius:9px;background:#9d86ff0d;color:#c9c3e8;font-size:10px;line-height:1.6;overflow-wrap:anywhere}.hero-actions .secondary-btn:disabled{opacity:.65;cursor:default}.hero-actions .primary-btn:disabled,.small-play:disabled{opacity:.45;cursor:not-allowed}
-
-
 .pack-install-row{display:flex;justify-content:flex-start;margin-top:14px}.pack-install-row .primary-btn{min-height:38px;padding:0 14px;font-size:12px}.catalog-note{overflow-wrap:anywhere}
-
 /* Mod and modpack project artwork */
 .project-card-top img{width:52px;height:52px;display:block;flex:none;object-fit:cover;border-radius:13px;border:1px solid #ffffff18;background:#1b2030;box-shadow:0 5px 15px #0004}
 .project-card-top .catalog-placeholder{width:52px;height:52px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#292342,#172c3b);color:#c8b9ff;border:1px solid #ffffff18}
@@ -125,8 +112,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .pack-version-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:23px}
 .pack-version-dialog .primary-btn{min-height:38px;padding:0 13px;font-size:10px}
 .catalog-state.compact{min-height:90px}
-
-
 /* Modpack installation progress dialog */
 .install-progress-backdrop { z-index: 1000; }
 .install-progress-dialog { position: relative; }
@@ -148,8 +133,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .install-progress-steps > div.complete > span { border-color:rgba(85,217,158,.45); background:rgba(85,217,158,.12); color:#55d99e; }
 .install-progress-error { margin-top:14px; padding:12px; border-radius:10px; background:rgba(255,100,100,.08); border:1px solid rgba(255,100,100,.2); color:#ffaaaa; font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
 @media(max-width:520px) { .install-progress-steps { grid-template-columns:1fr; } }
-
-
 /* Non-blocking background download notification */
 .nova-download-toast{position:fixed;z-index:1200;top:18px;right:22px;width:min(360px,calc(100vw - 36px));padding:14px 15px 12px;border:1px solid rgba(165,138,255,.28);border-radius:13px;background:linear-gradient(145deg,rgba(27,29,45,.97),rgba(15,20,32,.97));box-shadow:0 16px 48px rgba(0,0,0,.48);backdrop-filter:blur(18px);color:#f5f2ff;animation:nova-toast-in .2s ease-out}
 @keyframes nova-toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
@@ -171,8 +154,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .nova-download-toast-details{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08);color:#aab0c2;font-size:10px;line-height:1.55;overflow-wrap:anywhere}
 .nova-download-toast-details p{margin:7px 0 0;color:#ffaaaa}
 @media(max-width:520px){.nova-download-toast{top:10px;right:10px;width:calc(100vw - 20px)}}
-
-
 /* Premium selectable modpack release picker */
 .pack-version-dialog.modpack-version-dialog{width:min(590px,100%);padding:25px;background:radial-gradient(ellipse at 90% 0%,rgba(139,123,255,.16),transparent 42%),linear-gradient(155deg,#191d2d 0%,#101522 72%);border-color:rgba(165,138,255,.34);}
 .pack-version-dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
@@ -198,8 +179,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .modpack-version-dialog .pack-version-actions{margin-top:17px;padding-top:15px;border-top:1px solid rgba(180,188,225,.1)}
 .modpack-version-dialog .pack-version-actions .primary-btn{min-height:40px;padding:0 17px;font-size:11px}
 @media(max-width:560px){.pack-version-dialog.modpack-version-dialog{padding:18px}.pack-version-option{gap:9px;padding:10px}.pack-version-option-date{display:none}.pack-version-list{max-height:45vh}}
-
-
 /* Instance library and custom profile builder */
 .instances-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:4px 0 34px}
 .instances-topline h2{font-size:28px;letter-spacing:-.8px;margin:9px 0 7px}
@@ -258,8 +237,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .custom-dialog-footer .primary-btn{min-width:150px;justify-content:center}
 @media(max-width:760px){.instance-grid{grid-template-columns:1fr}.instances-topline{align-items:flex-start;flex-direction:column}.custom-instance-dialog{max-height:94vh}.custom-version-list{grid-template-columns:1fr}}
 @media(max-width:520px){.custom-instance-backdrop{padding:8px}.custom-dialog-top,.custom-form-grid{padding-left:16px;padding-right:16px}.custom-version-head,.custom-version-tools{padding-left:16px;padding-right:16px}.custom-version-list{padding-left:16px;padding-right:16px}.custom-dialog-footer{padding-left:16px;padding-right:16px}.custom-form-grid{grid-template-columns:1fr}.custom-version-tools{align-items:stretch;flex-direction:column}}
-
-
 /* Colored, timestamped diagnostic log viewer */
 .nova-log-viewer{width:100%;overflow:auto;border:1px solid rgba(116,154,220,.22);border-radius:12px;background:linear-gradient(180deg,#090e19,#080b12);padding:9px 0;font-family:"Cascadia Code","Consolas",ui-monospace,monospace;font-size:11px;line-height:1.75;box-shadow:inset 0 1px 0 #ffffff08}
 .nova-log-row{display:grid;grid-template-columns:88px 66px minmax(0,1fr);align-items:start;gap:10px;padding:4px 12px;border-bottom:1px solid #ffffff08}
@@ -278,8 +255,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .nova-log-row.level-error .nova-log-level,.nova-log-row.level-fatal .nova-log-level{color:#ff8996;background:#e34b6028}
 .nova-log-row.level-error .nova-log-message,.nova-log-row.level-fatal .nova-log-message{color:#ffd1d5}
 .nova-log-empty{padding:18px;text-align:center;color:var(--muted);font-family:Inter,ui-sans-serif,system-ui;font-size:11px}
-
-
 /* Modrinth-inspired installed modpack manager */
 .nova-pack-manager{width:min(980px,calc(100vw - 44px));max-height:calc(100vh - 48px);overflow:auto;padding:22px 24px;background:#17191d;color:#f4f5f7;border:1px solid rgba(255,255,255,.12);border-radius:20px}
 .nova-pack-manager-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -325,8 +300,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .nova-pack-logs{display:grid;gap:14px}
 .nova-pack-manager-footer{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1)}
 @media(max-width:700px){.nova-pack-manager{padding:16px}.nova-pack-manager-head{align-items:flex-start;flex-direction:column}.nova-pack-manager-actions{width:100%}.nova-pack-manager-identity h2{font-size:19px}.nova-pack-manager-icon{width:52px;height:52px}.nova-pack-summary{flex-wrap:wrap}.nova-pack-file-head,.nova-pack-file-row{grid-template-columns:minmax(0,1fr) 70px}.nova-pack-file-head span:last-child,.nova-pack-file-actions{display:none}.nova-pack-tabs button{padding:9px 11px}}
-
-
 /* Readability fix: make the modpack file list and game logs comfortably readable */
 .nova-pack-manager{
   width:min(1200px,calc(100vw - 32px));
@@ -384,7 +357,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
   .nova-log-time{display:none}
   .nova-log-level{justify-self:start}
 }
-
 /* Expanded, live-readable modpack file and log panels */
 .nova-pack-manager{
   width:min(1440px,calc(100vw - 24px))!important;
@@ -409,8 +381,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 @media(max-width:700px){
   .nova-pack-logs .nova-log-viewer{height:55vh;max-height:55vh!important;min-height:220px}
 }
-
-
 /* Full-size instance tabs: show content, files, worlds and every log line
    in the normal page flow instead of tiny nested scroll panes. */
 .custom-instance-backdrop:has(.nova-pack-manager){
@@ -469,8 +439,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
   .nova-pack-manager .nova-pack-tabs button{flex:1 1 auto;justify-content:center}
   .nova-pack-file-list{overflow-x:auto!important}
 }
-
-
 /* Visible launch feedback inside the selected modpack window. */
 .nova-launch-status{
   display:flex;
@@ -502,8 +470,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .nova-launch-status.phase-running b{background:#174d35;color:#83f0b0}
 .nova-launch-status.phase-failed b,.nova-launch-status.phase-crashed b{background:#59252c;color:#ffabb4}
 .nova-launch-status.phase-closed b{background:#343b46;color:#d0d7e1}
-
-
 /* Red Stop action while a Minecraft process is active. */
 .nova-stop-button{
   display:inline-flex;
@@ -524,8 +490,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .nova-stop-button:hover:not(:disabled){background:#b91f2d;transform:translateY(-1px)}
 .nova-stop-button:disabled{opacity:.65;cursor:wait}
 .nova-launch-status.phase-stopping b{background:#59252c;color:#ffabb4}
-
-
 /* Compact, independently scrollable logs: keep the page short while retaining auto-follow. */
 .nova-pack-logs .nova-log-viewer{
   height:260px!important;
@@ -544,8 +508,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .nova-pack-logs .nova-log-message{
   line-height:1.35;
 }
-
-
 .nova-global-launch-status{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   margin:12px 28px 0;padding:10px 14px;
@@ -558,7 +520,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
 .nova-global-launch-status.phase-running .nova-global-launch-dot{background:#54d68b;box-shadow:0 0 0 4px #54d68b20}
 .nova-global-launch-status.phase-stopping .nova-global-launch-dot{background:#ff6873;box-shadow:0 0 0 4px #ff687320}
 @media(max-width:700px){.nova-global-launch-status{margin:10px 12px 0}}
-
 /* Keep log panels scrollable without the bright native scrollbar strip. */
 .nova-pack-logs .nova-log-viewer{
   scrollbar-width:none;
@@ -569,8 +530,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
   width:0;
   height:0;
 }
-
-
 /* Lock the live log viewport in place: new lines scroll inside this box
    and never increase the height of the modpack manager or page. */
 .nova-pack-manager .nova-pack-logs{
@@ -598,8 +557,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(117,91,210,.19),transpa
   width:0;
   height:0;
 }
-
-
 /* NOVA 2026 interface refinement — consistent spacing, depth and responsive polish */
 :root{
   color-scheme:dark;
@@ -820,8 +777,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-
-
 /* NOVA complete desktop identity */
 :root{color-scheme:dark;--nova-line:rgba(198,207,232,.10);--nova-muted:#8e99ad;--nova-violet:#a88bff}
 html,body,#root{min-height:100%;background:#090b11}
@@ -844,16 +799,12 @@ body{color:#f3f5fb;background:radial-gradient(ellipse at 76% 0%,rgba(103,84,169,
 @media(max-width:800px){.nova-sidebar{width:70px;padding:19px 8px}.nova-brand{justify-content:center;padding:0}.nova-brand-word,.nova-beta,.nova-profile-copy,.nova-profile>svg,.nova-navigation .nav-label,.nova-navigation .nav-item span,.nova-sidebar-status span:last-child,.nova-sidebar-foot,.nova-sidebar-bottom .help-link{display:none}.nova-profile{justify-content:center;padding:8px;margin:20px 0}.nova-navigation .nav-item{justify-content:center;padding:0}.main-area{margin-left:70px;width:calc(100% - 70px)}.nova-topbar{padding:16px 18px}.page-content{padding:20px 18px 36px}.nova-hero{grid-template-columns:1fr}.nova-hero-copy{padding:30px 28px 72px}.nova-hero-visual{position:absolute;inset:0 0 0 40%;opacity:.42;pointer-events:none}.nova-hero-bottom{left:28px;right:20px;gap:12px}.nova-launch-panel{flex-wrap:wrap}.nova-launch-meta{min-width:calc(100% - 70px)}.nova-launch-controls{flex:1}.nova-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.nova-top-status,.nova-welcome-strip>small{display:none}.nova-page-heading h1{font-size:20px}.nova-topbar{height:88px;min-height:88px;padding:14px 12px}.page-content{padding:16px 11px 28px}.nova-hero-copy{padding:26px 19px 78px}.nova-hero-copy h2{font-size:38px}.nova-hero-actions{flex-wrap:wrap}.nova-play-main,.nova-manage-btn{flex:1}.nova-hero-bottom{left:18px;gap:9px;font-size:6px}.nova-hero-bottom span:last-child{display:none}.nova-launch-controls{width:100%}.nova-launch-controls label{flex:1}.nova-launch-controls select{min-width:0;width:100%}.nova-launch-panel .small-play{flex:1}.nova-feature-grid{grid-template-columns:1fr}.nova-feature-tile{min-height:135px}.nova-section-head{align-items:start;gap:10px}.nova-section-head>.text-button{white-space:nowrap;margin-top:16px}.main-footer{padding:15px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-
-
 /* Small interaction and accessibility fixes */
 .nova-notify:disabled{cursor:default;opacity:.42;filter:saturate(.45)}
 .nova-notify:disabled:hover{background:rgba(255,255,255,.025);color:#b9c2d4}
 .nova-navigation .nav-item:focus-visible,.nova-sidebar-bottom .help-link:focus-visible{outline:2px solid #b7a2ff;outline-offset:2px}
 .nova-profile{min-width:0}
 .nova-profile-copy{overflow:hidden}
-
-
 /* NOVA — complete visual redesign, December 2026 */
 :root{color-scheme:dark;--nova-line:rgba(196,220,201,.12);--nova-muted:#9aa99d;--nova-violet:#c9ff62}
 html,body,#root{min-height:100%;background:#0b1110}
@@ -960,8 +911,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:800px){.nova-sidebar{width:70px;padding:19px 8px}.nova-brand{justify-content:center;padding:0}.nova-brand-word,.nova-beta,.nova-profile-copy,.nova-profile>svg,.nova-navigation .nav-label,.nova-navigation .nav-item span,.nova-sidebar-status span:last-child,.nova-sidebar-foot,.nova-sidebar-bottom .help-link{display:none}.nova-profile{justify-content:center;padding:8px;margin:20px 0}.nova-navigation .nav-item{justify-content:center;padding:0}.main-area{margin-left:70px;width:calc(100% - 70px)}.nova-topbar{padding:16px 18px}.page-content{padding:20px 18px 36px}.nova-hero{grid-template-columns:1fr}.nova-hero-copy{padding:30px 28px 72px}.nova-hero-visual{position:absolute;inset:0 0 0 40%;opacity:.42;pointer-events:none}.nova-hero-bottom{left:28px;right:20px;gap:12px}.nova-launch-panel{flex-wrap:wrap}.nova-launch-meta{min-width:calc(100% - 70px)}.nova-launch-controls{flex:1}.nova-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.nova-top-status,.nova-welcome-strip>small{display:none}.nova-page-heading h1{font-size:20px}.nova-topbar{height:88px;min-height:88px;padding:14px 12px}.page-content{padding:16px 11px 28px}.nova-hero-copy{padding:26px 19px 78px}.nova-hero-copy h2{font-size:38px}.nova-hero-actions{flex-wrap:wrap}.nova-play-main,.nova-manage-btn{flex:1}.nova-hero-bottom{left:18px;gap:9px;font-size:6px}.nova-hero-bottom span:last-child{display:none}.nova-launch-controls{width:100%}.nova-launch-controls label{flex:1}.nova-launch-controls select{min-width:0;width:100%}.nova-launch-panel .small-play{flex:1}.nova-feature-grid{grid-template-columns:1fr}.nova-feature-tile{min-height:135px}.nova-section-head{align-items:start;gap:10px}.nova-section-head>.text-button{white-space:nowrap;margin-top:16px}.main-footer{padding:15px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-
-
 /* Purpose-built NOVA world scene and refreshed home composition */
 .nova-side-overline{margin:-11px 12px 9px;color:#6f806f;font-size:8px;letter-spacing:1.8px;font-weight:700}
 .nova-sidebar-premium .nova-brand{margin-bottom:31px}
@@ -1007,8 +956,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:1150px){.nova-world-copy{padding-left:30px}.nova-world-footer{left:30px}.nova-world-scene{min-height:350px}}
 @media(max-width:800px){.nova-world-hero{grid-template-columns:1fr;min-height:425px}.nova-world-copy{padding:32px 28px 80px}.nova-world-scene{position:absolute;inset:0 0 0 35%;opacity:.6;z-index:0;pointer-events:none}.nova-world-copy{z-index:2}.nova-world-footer{left:28px;right:20px;gap:13px}.nova-world-footer span:last-child{display:none}}
 @media(max-width:520px){.nova-world-hero{min-height:455px}.nova-world-copy{padding:28px 19px 88px}.nova-world-copy h2{font-size:40px}.nova-world-footer{left:18px;gap:10px;font-size:6px}.nova-world-footer span:last-child{display:none}.scene-caption{right:12px;top:15px}.scene-coordinate{right:12px}}
-
-
 /* Final NOVA palette cleanup: remove legacy violet accents across every page and dialog */
 :root{--violet:#c9ff62;--nova-violet:#c9ff62;--nova-accent:#c9ff62;--nova-accent-soft:rgba(201,255,98,.13)}
 body{background:radial-gradient(ellipse at 75% -18%,rgba(151,194,95,.10),transparent 42%),radial-gradient(ellipse at 5% 100%,rgba(59,128,102,.07),transparent 38%),#0b1110}
@@ -1047,15 +994,13 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(151,194,95,.10),transpa
 .launch-message{border-color:rgba(184,232,89,.22)!important;background:rgba(184,232,89,.06)!important;color:#d5e8c4!important}
 .nova-pack-tabs button[aria-selected=true],.nova-pack-tabs button.active{color:#d5f3a5!important}
 .nova-navigation .nav-item:focus-visible,.nova-sidebar-bottom .help-link:focus-visible{outline-color:#c9ff62!important}
-
-
 /* Page-level layout system: settings and PvP */
-.nova-settings-page,.nova-pvp-page{width:100%;max-width:1240px;margin:0 auto;padding:4px 0 36px}
+.nova-settings-page{width:100%;max-width:1240px;margin:0 auto;padding:4px 0 36px}
 .nova-page-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:8px 0 28px;padding:28px 30px;border:1px solid rgba(190,220,168,.14);border-radius:22px;background:radial-gradient(ellipse at 88% 0%,rgba(184,232,89,.11),transparent 44%),linear-gradient(120deg,rgba(29,43,32,.94),rgba(17,27,22,.94));box-shadow:0 18px 48px rgba(0,0,0,.13)}
 .nova-page-intro .eyebrow{color:#c7e99b;letter-spacing:.16em;font-size:10px;font-weight:800}
 .nova-page-intro h2{margin:9px 0 7px;font-size:clamp(27px,3vw,38px);letter-spacing:-.045em;color:#f0f5eb}
 .nova-page-intro p{margin:0;max-width:660px;color:#aab8a8;font-size:13px;line-height:1.65}
-.nova-settings-mark,.nova-pvp-mark{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border-radius:18px;color:#d6f3a8;background:linear-gradient(145deg,rgba(184,232,89,.17),rgba(92,155,111,.08));border:1px solid rgba(184,232,89,.23);box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.nova-settings-mark{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border-radius:18px;color:#d6f3a8;background:linear-gradient(145deg,rgba(184,232,89,.17),rgba(92,155,111,.08));border:1px solid rgba(184,232,89,.23);box-shadow:inset 0 1px rgba(255,255,255,.06)}
 .nova-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .nova-settings-card{min-width:0;padding:23px;border:1px solid rgba(190,220,168,.13);border-radius:19px;background:linear-gradient(145deg,rgba(27,39,31,.94),rgba(17,26,21,.96));box-shadow:0 12px 34px rgba(0,0,0,.12)}
 .nova-settings-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}
@@ -1071,25 +1016,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(151,194,95,.10),transpa
 .nova-danger-card{grid-column:1/-1;border-color:rgba(235,112,112,.18);background:linear-gradient(145deg,rgba(39,31,29,.78),rgba(20,24,21,.97))}
 .nova-danger-card .nova-settings-icon{color:#ffaaaa;background:rgba(239,92,92,.1);border-color:rgba(239,92,92,.18)}
 .nova-danger-card .feature-status{color:#d69b8e}
-.nova-pvp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:-8px 0 18px}
-.nova-pvp-summary>div{display:flex;flex-direction:column;gap:5px;padding:17px 19px;border:1px solid rgba(190,220,168,.12);border-radius:15px;background:rgba(24,36,28,.72)}
-.nova-pvp-summary-number{font-size:17px;font-weight:850;letter-spacing:-.03em;color:#e4f3d4}
-.nova-pvp-summary>div>span:last-child{font-size:9px;font-weight:800;letter-spacing:.12em;color:#8fa18d}
-.nova-pvp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.nova-pvp-module{display:flex;align-items:center;gap:15px;min-width:0;padding:17px;border:1px solid rgba(190,220,168,.13);border-radius:17px;background:linear-gradient(130deg,rgba(27,40,31,.92),rgba(17,26,21,.96));transition:transform .18s ease,border-color .18s ease,background .18s ease}
-.nova-pvp-module:hover{transform:translateY(-2px);border-color:rgba(184,232,89,.3);background:linear-gradient(130deg,rgba(34,49,35,.96),rgba(18,29,22,.98))}
-.nova-pvp-module-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:14px;color:#d3f0a1;background:rgba(184,232,89,.11);border:1px solid rgba(184,232,89,.17)}
-.nova-pvp-module-copy{flex:1;min-width:0}
-.nova-pvp-module-copy>span{font-size:9px;font-weight:800;letter-spacing:.12em;color:#91a88a}
-.nova-pvp-module-copy h3{margin:5px 0 4px;font-size:15px;color:#eef5e9}
-.nova-pvp-module-copy p{margin:0;font-size:11.5px;line-height:1.5;color:#9eac9c}
-.nova-pvp-module-state{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:9px;font-weight:800;letter-spacing:.08em;color:#b5d88b}
-.nova-pvp-module-state i{width:6px;height:6px;border-radius:50%;background:#b8e978;box-shadow:0 0 10px rgba(184,232,89,.5)}
-.nova-pvp-footnote{display:flex;align-items:center;gap:10px;margin-top:17px;padding:14px 16px;border:1px solid rgba(190,220,168,.11);border-radius:13px;background:rgba(22,33,26,.68);color:#a7b6a3;font-size:11px}
-.nova-pvp-footnote svg{flex:0 0 auto;color:#c5e99a}
-@media(max-width:760px){.nova-settings-grid,.nova-pvp-grid{grid-template-columns:1fr}.nova-danger-card{grid-column:auto}.nova-page-intro{padding:21px;align-items:flex-start}.nova-settings-mark,.nova-pvp-mark{width:48px;height:48px;flex-basis:48px}.nova-pvp-summary{grid-template-columns:1fr}.nova-pvp-module{align-items:flex-start;flex-wrap:wrap}.nova-pvp-module-state{margin-left:61px}}
-
-
 /* NOVA discovery and instance workspace redesign */
 .nova-discovery-page{max-width:1280px;margin:0 auto;padding-bottom:32px}
 .nova-discovery-hero,.nova-instances-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:230px;margin:6px 0 30px;padding:32px 36px;border:1px solid rgba(190,220,168,.16);border-radius:23px;background:radial-gradient(ellipse at 88% 40%,rgba(164,211,102,.13),transparent 35%),linear-gradient(115deg,#1b2a20 0%,#14221b 58%,#101b16 100%);box-shadow:0 20px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045)}
@@ -1147,8 +1073,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(151,194,95,.10),transpa
 .nova-instances-page>.catalog-note{padding:20px;border-radius:15px;border:1px dashed rgba(190,220,168,.2);background:rgba(23,36,26,.55);color:#aab9a5}
 @media(max-width:900px){.nova-discovery-page .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nova-discovery-art{right:-65px;opacity:.45}}
 @media(max-width:720px){.nova-discovery-hero,.nova-instances-hero{padding:24px;min-height:unset;align-items:flex-start;flex-direction:column}.nova-discovery-art{right:-120px;opacity:.24}.nova-instances-hero .custom-instance-trigger{align-self:flex-start}.nova-instances-page .instance-grid{grid-template-columns:1fr}.nova-discovery-page .catalog-grid{grid-template-columns:1fr}.nova-discovery-page .catalog-section-head{align-items:flex-start;flex-direction:column}.nova-discovery-page .catalog-search-row{align-items:stretch;flex-direction:column}.nova-discovery-page .catalog-source-pill{align-self:flex-start}}
-
-
 /* NOVA v0.1.325 — explicit discovery and instance layout correction */
 .catalog-page.nova-discovery-page{
   width:100%;max-width:1320px;margin:0 auto;padding:8px 0 42px;
@@ -1246,8 +1170,6 @@ body{background:radial-gradient(ellipse at 75% -18%,rgba(151,194,95,.10),transpa
  .local-instances.nova-instances-page .instance-card{align-items:flex-start;flex-wrap:wrap}
  .local-instances.nova-instances-page .instance-card-actions{width:100%;padding-left:80px}
 }
-
-
 /* NOVA v0.1.326 — restore readable, consistent typography throughout the app.
    The previous redesign used 6–11px text for most interface copy, making the
    whole interface look compressed. Keep small utility labels small, but legible. */
@@ -1288,7 +1210,7 @@ button,input,select,textarea{font-size:inherit}
 .nova-feature-tile p{font-size:11px;line-height:1.6}
 .nova-feature-tile>small{font-size:9px;letter-spacing:1px}
 .main-footer{font-size:9px;letter-spacing:.8px}
-.catalog-page,.local-instances,.nova-settings-page,.nova-pvp-page{font-size:14px}
+.catalog-page,.local-instances,.nova-settings-page{font-size:14px}
 .catalog-page .eyebrow,.local-instances .eyebrow{font-size:10px}
 .catalog-page .catalog-section-head h3,.local-instances .section-heading h2{font-size:22px}
 .catalog-page .catalog-section-head p,.catalog-page .catalog-card>p{font-size:12px;line-height:1.6}
@@ -1305,8 +1227,6 @@ button,input,select,textarea{font-size:inherit}
 .nova-settings-card h3{font-size:19px}
 .nova-settings-card>p{font-size:13px;line-height:1.65}
 .nova-settings-card small{font-size:12px;line-height:1.6}
-.nova-pvp-module-copy h3{font-size:16px}
-.nova-pvp-module-copy p{font-size:13px;line-height:1.55}
 .pack-version-dialog>p,.pack-version-dialog-top p{font-size:13px;line-height:1.6}
 .pack-version-label,.pack-version-list-heading{font-size:10px;letter-spacing:.9px}
 .install-progress-detail{font-size:13px;line-height:1.6}
