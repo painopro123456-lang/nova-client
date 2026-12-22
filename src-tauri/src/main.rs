@@ -1,6 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use crust_core::authenticator::{Account, Authenticator};
+use crust_core::authenticator::{Account, Authenticator, Yggdrasil};
 use crust_core::foundation::events::Event;
 use crust_core::launcher::{Launch, LaunchOptions, LoaderKind};
 use reqwest::header::{ACCEPT, HeaderMap, HeaderValue};
@@ -535,6 +535,29 @@ async fn refresh_saved_minecraft_account(saved_account: &Account) -> Result<Acco
     Ok(account)
 }
 
+async fn resolve_launch_account(saved_account: &Account) -> Result<Account, String> {
+    if saved_account.meta.online == Some(false) {
+        game_log(&format!("Using saved offline Minecraft profile '{}'.", saved_account.name));
+        return Ok(saved_account.clone());
+    }
+
+    refresh_saved_minecraft_account(saved_account).await
+}
+
+fn validate_offline_username(input: &str) -> Result<String, String> {
+    let username = input.trim();
+    let valid_length = (3..=16).contains(&username.len());
+    let valid_characters = username
+        .bytes()
+        .all(|character| character.is_ascii_alphanumeric() || character == b'_');
+
+    if !valid_length || !valid_characters {
+        return Err("Offline usernames must be 3–16 characters and use only A–Z, a–z, 0–9, or underscore.".into());
+    }
+
+    Ok(username.to_owned())
+}
+
 const MAX_ARCHIVE_ENTRIES: usize = 20_000;
 const MAX_ARCHIVE_FILE_BYTES: u64 = 512 * 1024 * 1024;
 const MAX_ARCHIVE_TOTAL_BYTES: u64 = 2 * 1024 * 1024 * 1024;
@@ -786,11 +809,11 @@ fn delete_minecraft_account() -> Result<(), String> {
 
 fn read_saved_minecraft_account_json(context: &str) -> Result<String, String> {
     let account = load_minecraft_account()?.ok_or_else(|| {
-        game_log(&format!("{context}: no NOVA account file exists; user must sign in."));
-        "No Microsoft account is signed in to NOVA. Click Sign in with Microsoft, then try again.".to_string()
+        game_log(&format!("{context}: no NOVA account file exists; user must choose an account."));
+        "No Minecraft account is selected. Sign in with Microsoft or choose an offline profile first.".to_string()
     })?;
     serde_json::to_string(&account)
-        .map_err(|e| format!("Could not read NOVA's saved Microsoft account: {e}"))
+        .map_err(|e| format!("Could not read NOVA's saved Minecraft account: {e}"))
 }
 
 // The approved NOVA key is injected by GitHub Actions at compile time.
@@ -928,8 +951,34 @@ async fn begin_microsoft_login(app: tauri::AppHandle) -> Result<String, String> 
 }
 
 #[tauri::command]
+fn begin_offline_login(username: String) -> Result<String, String> {
+    let username = validate_offline_username(&username)?;
+    // Keep the same offline UUID in the saved account file across launcher restarts.
+    let account = match load_minecraft_account()? {
+        Some(existing)
+            if existing.meta.online == Some(false)
+                && existing.name.eq_ignore_ascii_case(&username) => existing,
+        _ => Yggdrasil::offline(&username),
+    };
+    save_minecraft_account(&account)?;
+    game_log(&format!("Saved offline Minecraft profile '{}'.", account.name));
+    Ok(account.name)
+}
+
+#[tauri::command]
 fn minecraft_account_name() -> Result<Option<String>, String> {
     Ok(load_minecraft_account()?.map(|account| account.name))
+}
+
+#[tauri::command]
+fn minecraft_account_mode() -> Result<Option<String>, String> {
+    Ok(load_minecraft_account()?.map(|account| {
+        if account.meta.online == Some(false) {
+            "offline".to_owned()
+        } else {
+            "microsoft".to_owned()
+        }
+    }))
 }
 
 #[tauri::command]
@@ -963,7 +1012,7 @@ async fn prepare_modpack_instance(app: tauri::AppHandle, instance_name: String) 
     let account_json = read_saved_minecraft_account_json("Modpack preparation")?;
     let saved_account: Account = serde_json::from_str(&account_json)
         .map_err(|e| format!("Saved Minecraft account is unreadable: {e}"))?;
-    let account = refresh_saved_minecraft_account(&saved_account).await?;
+    let account = resolve_launch_account(&saved_account).await?;
 
     let local_app_data = std::env::var("LOCALAPPDATA")
         .map_err(|_| "Windows LOCALAPPDATA folder could not be found.".to_string())?;
@@ -1045,7 +1094,7 @@ async fn launch_minecraft(app: tauri::AppHandle, version: String, loader: Option
     // for the slower request only once instead of serially waiting for both.
     let (manifest, account) = tokio::try_join!(
         fetch_minecraft_version_manifest(),
-        refresh_saved_minecraft_account(&saved_account)
+        resolve_launch_account(&saved_account)
     ).map_err(|error| format!("Could not prepare Minecraft launch: {error}"))?;
 
     let known_version = manifest["versions"].as_array()
@@ -2536,12 +2585,33 @@ mod tests {
     }
 }
 
+#[cfg(test)]
+mod offline_username_tests {
+    use super::validate_offline_username;
+
+    #[test]
+    fn accepts_valid_minecraft_usernames() {
+        assert_eq!(validate_offline_username("crystallmoon").unwrap(), "crystallmoon");
+        assert_eq!(validate_offline_username("Player_123").unwrap(), "Player_123");
+        assert_eq!(validate_offline_username(" abc ").unwrap(), "abc");
+    }
+
+    #[test]
+    fn rejects_invalid_offline_usernames() {
+        for username in ["ab", "this_username_is_too_long", "bad name", "bad/name", "ééé", ""] {
+            assert!(validate_offline_username(username).is_err(), "accepted {username:?}");
+        }
+    }
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             curseforge_search,
             begin_microsoft_login,
+            begin_offline_login,
             minecraft_account_name,
+            minecraft_account_mode,
             sign_out_minecraft,
             check_for_updates,
             install_update,

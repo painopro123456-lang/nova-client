@@ -18,13 +18,13 @@ const navGroups = [
 ];
 
 
-function Sidebar({ page, setPage, signedIn, accountName, onSignOut }) {
+function Sidebar({ page, setPage, signedIn, accountName, accountMode, onSignOut }) {
   return <aside className="sidebar nova-sidebar nova-sidebar-premium">
     <div className="nova-brand"><div className="nova-brand-symbol"><Moon size={20}/></div><div className="nova-brand-word"><b>NOVA</b><span>MINECRAFT STUDIO</span></div><span className="nova-beta">BETA</span></div>
-    <div className="nova-profile"><div className="nova-avatar">{(accountName||"N").slice(0,1).toUpperCase()}</div><div className="nova-profile-copy"><b>{signedIn ? (accountName || "Microsoft account") : "Guest profile"}</b><span><i className={signedIn?"online":""}/>{signedIn ? "Microsoft connected" : "Account not connected"}</span></div><ChevronDown size={15}/></div>
+    <div className="nova-profile"><div className="nova-avatar">{(accountName||"N").slice(0,1).toUpperCase()}</div><div className="nova-profile-copy"><b>{signedIn ? (accountName || "Microsoft account") : "Guest profile"}</b><span><i className={signedIn?"online":""}/>{signedIn ? (accountMode === "offline" ? "Offline profile" : "Microsoft connected") : "Account not connected"}</span></div><ChevronDown size={15}/></div>
     <div className="nova-side-overline">WORKSPACE</div>
     <nav className="nova-navigation">{navGroups.map(group => <section className="nav-group" key={group.label}><div className="nav-label">{group.label}</div>{group.items.map(item => <button key={item.id} className={page === item.id ? "nav-item active" : "nav-item"} title={item.label} aria-label={item.label} onClick={() => setPage(item.id)}><item.icon size={17}/><span>{item.label}</span>{item.id === "pvp" && <span className="nav-dot"/>}{page===item.id&&<i className="nova-nav-active"/>}</button>)}</section>)}</nav>
-    <div className="nova-sidebar-bottom"><div className="nova-sidebar-status"><span className="status-pulse"/><span>All systems operational</span></div>{signedIn && <button className="help-link" title="Sign out" aria-label="Sign out" onClick={onSignOut}>Sign out</button>}<button className="help-link" onClick={() => setPage("settings")}><Settings size={15}/> Preferences & support</button><div className="nova-sidebar-foot"><span>NOVA CLIENT</span><b>0.1.326</b></div></div>
+    <div className="nova-sidebar-bottom"><div className="nova-sidebar-status"><span className="status-pulse"/><span>All systems operational</span></div>{signedIn && <button className="help-link" title="Sign out" aria-label="Sign out" onClick={onSignOut}>Sign out</button>}<button className="help-link" onClick={() => setPage("settings")}><Settings size={15}/> Preferences & support</button><div className="nova-sidebar-foot"><span>NOVA CLIENT</span><b>0.1.328</b></div></div>
   </aside>;
 }
 function Topbar({ title, subtitle, onShowDownloads, hasDownloads }) {
@@ -35,9 +35,20 @@ function Topbar({ title, subtitle, onShowDownloads, hasDownloads }) {
   </header>;
 }
 
-function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versionsLoading, loaderType, setLoaderType, launching, onLaunch, onLogin, signedIn, accountName, loginBusy, loginUrl, message }) {
+function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versionsLoading, loaderType, setLoaderType, launching, onLaunch, onLogin, onOfflineLogin, signedIn, accountName, accountMode, loginBusy, loginUrl, message }) {
+  const [offlineAccountOpen, setOfflineAccountOpen] = useState(false);
+  const [offlineUsername, setOfflineUsername] = useState("");
+  const submitOfflineAccount = async event => {
+    event.preventDefault();
+    const success = await onOfflineLogin(offlineUsername);
+    if (success) {
+      setOfflineAccountOpen(false);
+      setOfflineUsername("");
+    }
+  };
+
   return <div className="nova-home nova-home-premium">
-    <div className="nova-welcome-strip"><div><i/> NOVA / MINECRAFT JAVA <span>/</span> YOUR SPACE</div><small>DESKTOP EDITION · 0.1.326</small></div>
+    <div className="nova-welcome-strip"><div><i/> NOVA / MINECRAFT JAVA <span>/</span> YOUR SPACE</div><small>DESKTOP EDITION · 0.1.328</small></div>
     <section className="nova-world-hero">
       <div className="nova-world-copy">
         <div className="nova-hero-kicker"><Sparkles size={14}/> THE WORLD IS YOURS TO SHAPE</div>
@@ -47,8 +58,36 @@ function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versi
           <button className="primary-btn nova-play-main" onClick={onLaunch} disabled={launching || !signedIn || versionsLoading || !selectedVersion}><Play size={16} fill="currentColor"/>{launching ? "Preparing Minecraft…" : "Play Minecraft"}<ArrowUpRight size={15}/></button>
           <button className="secondary-btn nova-manage-btn" onClick={()=>onNavigate("instances")}>Manage instances <ArrowUpRight size={14}/></button>
         </div>
-        <div className="nova-hero-account">{signedIn?<><CheckCircle2 size={14}/> Signed in as <b>{accountName||"Microsoft account"}</b></>:<><ShieldCheck size={14}/> Connect your Microsoft account <button onClick={onLogin} disabled={loginBusy}>{loginBusy?"Connecting…":"Sign in"}</button></>}</div>
+        <div className="nova-hero-account">{signedIn?<><CheckCircle2 size={14}/> {accountMode === "offline" ? "Using offline profile" : "Signed in as"} <b>{accountName||"Minecraft player"}</b></>:<><ShieldCheck size={14}/> Connect your Microsoft account <button onClick={onLogin} disabled={loginBusy}>{loginBusy?"Connecting…":"Sign in with Microsoft"}</button></>}</div>
         {loginUrl&&!signedIn&&<a className="text-button" href={loginUrl} target="_blank" rel="noreferrer">Continue Microsoft sign-in ↗</a>}
+        <div className="nova-offline-account">
+          <button type="button" className="text-button" onClick={() => setOfflineAccountOpen(open => !open)}>
+            {offlineAccountOpen ? "Close offline sign-in" : "Use an offline account"}
+          </button>
+          {offlineAccountOpen && <form className="nova-offline-account-form" onSubmit={submitOfflineAccount}>
+            <label htmlFor="nova-offline-username">OFFLINE USERNAME</label>
+            <input
+              id="nova-offline-username"
+              className="nova-offline-username"
+              type="text"
+              value={offlineUsername}
+              onChange={event => setOfflineUsername(event.target.value)}
+              placeholder="Enter a username"
+              autoComplete="off"
+              minLength={3}
+              maxLength={16}
+              pattern="[A-Za-z0-9_]{3,16}"
+              required
+            />
+            <div className="nova-offline-account-actions">
+              <button className="primary-btn" type="submit" disabled={loginBusy || !/^[A-Za-z0-9_]{3,16}$/.test(offlineUsername.trim())}>
+                {loginBusy ? "Saving profile…" : "Continue offline"}
+              </button>
+              <button className="secondary-btn" type="button" onClick={() => setOfflineAccountOpen(false)}>Cancel</button>
+            </div>
+            <p>Offline profiles work in single-player and on servers with online-mode disabled. They cannot join online-mode servers.</p>
+          </form>}
+        </div>
         {message&&<p className="launch-message" role="status">{message}</p>}
       </div>
       <div className="nova-world-scene" aria-hidden="true">
@@ -661,6 +700,7 @@ export default function App() {
   const [updateError, setUpdateError] = useState("");
   const [signedIn, setSignedIn] = useState(false);
   const [accountName, setAccountName] = useState("");
+  const [accountMode, setAccountMode] = useState("microsoft");
   const [loginBusy, setLoginBusy] = useState(false);
   const [loginUrl, setLoginUrl] = useState("");
   const [message, setMessage] = useState("");
@@ -669,7 +709,8 @@ export default function App() {
       await invoke("sign_out_minecraft");
       setSignedIn(false);
       setAccountName("");
-      setMessage("You have been signed out of your Microsoft account.");
+      setAccountMode("microsoft");
+      setMessage("You have been signed out of your Minecraft account.");
     } catch (error) {
       setMessage(typeof error === "string" ? error : (error.message || "Could not sign out."));
     }
@@ -688,7 +729,7 @@ export default function App() {
     (async () => {
       const stopLink = await listen("nova-login-link", event => { if (alive) { setLoginUrl(event.payload); setMessage("Microsoft sign-in opened in your browser. Complete the sign-in there. If it did not open, use the link below."); } });
       if (alive) offLink = stopLink; else stopLink();
-      const stopComplete = await listen("nova-login-complete", event => { if (alive) { setSignedIn(true); setAccountName(event.payload); setLoginUrl(""); setMessage("Microsoft account connected."); } });
+      const stopComplete = await listen("nova-login-complete", event => { if (alive) { setSignedIn(true); setAccountName(event.payload); setAccountMode("microsoft"); setLoginUrl(""); setMessage("Microsoft account connected."); } });
       if (alive) offComplete = stopComplete; else stopComplete();
       const stopGameExit = await listen("nova-game-exit", event => {
         if (alive) {
@@ -714,30 +755,68 @@ export default function App() {
       });
       if (alive) offGameExit = stopGameExit; else stopGameExit();
       try {
-        const name = await invoke("minecraft_account_name");
-        if (alive && name) { setSignedIn(true); setAccountName(name); }
+        const [name, mode] = await Promise.all([
+          invoke("minecraft_account_name"),
+          invoke("minecraft_account_mode")
+        ]);
+        if (alive && name) {
+          setSignedIn(true);
+          setAccountName(name);
+          setAccountMode(mode || "microsoft");
+        }
       } catch (error) { if (alive) setMessage(String(error)); }
     })();
     return () => { alive = false; offLink?.(); offComplete?.(); offGameExit?.(); };
   }, []);
   const handleLogin = async () => {
     setLoginBusy(true); setLoginUrl(""); setMessage("Requesting a Microsoft sign-in session…");
-    try { const name = await invoke("begin_microsoft_login"); setSignedIn(true); setAccountName(name); setLoginUrl(""); setMessage(`Signed in as ${name}.`); }
+    try {
+      const name = await invoke("begin_microsoft_login");
+      setSignedIn(true);
+      setAccountName(name);
+      setAccountMode("microsoft");
+      setLoginUrl("");
+      setMessage(`Signed in as ${name}.`);
+    }
     catch (error) { setMessage(typeof error === "string" ? error : (error.message || "Microsoft sign-in failed.")); }
     finally { setLoginBusy(false); }
   };
+  const handleOfflineLogin = async username => {
+    setLoginBusy(true);
+    setLoginUrl("");
+    try {
+      const name = await invoke("begin_offline_login", { username });
+      setSignedIn(true);
+      setAccountName(name);
+      setAccountMode("offline");
+      setMessage("Offline profile " + name + " is ready. It only works in single-player and on servers with online-mode disabled.");
+      return true;
+    } catch (error) {
+      setMessage(typeof error === "string" ? error : (error.message || "Could not create offline profile."));
+      return false;
+    } finally {
+      setLoginBusy(false);
+    }
+  };
   const handleLaunch = async () => {
-    if (!signedIn) { setMessage("Sign in with Microsoft before launching Minecraft."); return; }
+    if (!signedIn) { setMessage("Sign in with Microsoft or choose an offline profile before launching Minecraft."); return; }
     if (typeof selectedVersion !== "string" || !selectedVersion.trim() || selectedVersion === "null" || selectedVersion === "undefined") { setMessage("No Minecraft version is selected. Wait for the version list, then choose a version."); return; }
     if (versionsLoading) { setMessage("Minecraft versions are still loading. Try again in a moment."); return; }
-    setLaunching(true); setMessage(`Preparing Minecraft ${selectedVersion} (${loaderType}). The first launch downloads game files and Java runtime.`);
-    try { await invoke("launch_minecraft", { version: selectedVersion, loader: loaderType, memoryMb }); setMessage("Minecraft has been started. Keep NOVA open while the game loads."); }
+    setLaunching(true); setMessage(accountMode === "offline"
+      ? `Preparing Minecraft ${selectedVersion} with offline profile ${accountName}. This profile only works in single-player or on offline-mode servers.`
+      : `Preparing Minecraft ${selectedVersion} (${loaderType}). The first launch downloads game files and Java runtime.`);
+    try {
+      await invoke("launch_minecraft", { version: selectedVersion, loader: loaderType, memoryMb });
+      setMessage(accountMode === "offline"
+        ? "Minecraft started with offline profile " + accountName + ". Online-mode servers require Microsoft authentication."
+        : "Minecraft has been started. Keep NOVA open while the game loads.");
+    }
     catch (error) { setMessage(typeof error === "string" ? error : (error.message || "Minecraft could not be started.")); }
     finally { setLaunching(false); }
   };
   const titles = { home: ["Overview", "Everything you need, in one place."], instances: ["Instances", "Your game versions, neatly organized."], mods: ["Mods", "Build the Minecraft setup you want."], modpacks: ["Modpacks", "Discover a new way to play."], settings: ["Settings", "Make NOVA feel like yours."] };
   const [title, subtitle] = titles[page] || titles.home;
-  return <div className="app-shell"><Sidebar page={page} setPage={setPage} signedIn={signedIn} accountName={accountName} onSignOut={handleSignOut}/><main className="main-area"><Topbar title={title} subtitle={subtitle} hasDownloads={Boolean(installDialog)} onShowDownloads={()=>{setDownloadToastVisible(true);setDownloadDetailsOpen(true);}}/>{globalLaunchState&&["starting","running","stopping"].includes(globalLaunchState.phase)&&<div className={"nova-global-launch-status phase-"+globalLaunchState.phase} role="status"><span className="nova-global-launch-dot"/><b>{globalLaunchState.phase==="starting"?"Minecraft is launching":globalLaunchState.phase==="stopping"?"Minecraft is stopping":"Minecraft is running"}</b><span>{globalLaunchState.message}</span></div>}{updateInfo?.available && <div role="alert" style={{margin:"16px 28px 0",padding:"14px 18px",border:"1px solid rgba(100,160,255,.32)",borderRadius:14,background:"linear-gradient(110deg,rgba(45,105,190,.20),rgba(24,42,72,.72))",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap"}}><div style={{display:"flex",alignItems:"center",gap:12,minWidth:220}}><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b style={{display:"block"}}>Update available · NOVA {updateInfo.latestVersion}</b><span style={{fontSize:12,opacity:.78}}>The official NOVA installer will open. Follow its steps to install the update.</span></div></div><button className="primary-btn" onClick={handleInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Installing update…":"Retry update"}</button></div>}<div className="page-content">{page === "home" && <Home onNavigate={setPage} selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} versionsLoading={versionsLoading} loaderType={loaderType} setLoaderType={setLoaderType} launching={launching} onLaunch={handleLaunch} onLogin={handleLogin} signedIn={signedIn} accountName={accountName} loginBusy={loginBusy} loginUrl={loginUrl} message={message}/>}<div style={{display:page==="mods"?"block":"none"}}><Catalog packs={false} active={page==="mods"} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div><div style={{display:page==="modpacks"?"block":"none"}}><Catalog packs={true} active={page==="modpacks"} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div>{page === "instances" && <LocalInstances versions={versions} memoryMb={memoryMb} setPage={setPage} launchState={globalLaunchState} setLaunchState={setGlobalLaunchStateAndPersist}/>}{page === "settings" && <SettingsPage memoryMb={memoryMb} setMemoryMb={setMemoryMb} updateInfo={updateInfo} updateBusy={updateBusy} updateError={updateError} onCheckUpdates={handleCheckUpdates} onInstallUpdate={handleInstallUpdate}/>}{!["home","mods","modpacks","instances","settings"].includes(page) && <EmptyPage page={page} setPage={setPage}/>}</div><footer className="main-footer"><span>© 2026 NOVA CLIENT</span><span>BUILT FOR THE NEXT SESSION <Sparkles size={12}/></span></footer></main>{installDialog&&downloadToastVisible&&<aside className="nova-download-toast" role="status" aria-live="polite">
+  return <div className="app-shell"><Sidebar page={page} setPage={setPage} signedIn={signedIn} accountName={accountName} accountMode={accountMode} onSignOut={handleSignOut}/><main className="main-area"><Topbar title={title} subtitle={subtitle} hasDownloads={Boolean(installDialog)} onShowDownloads={()=>{setDownloadToastVisible(true);setDownloadDetailsOpen(true);}}/>{globalLaunchState&&["starting","running","stopping"].includes(globalLaunchState.phase)&&<div className={"nova-global-launch-status phase-"+globalLaunchState.phase} role="status"><span className="nova-global-launch-dot"/><b>{globalLaunchState.phase==="starting"?"Minecraft is launching":globalLaunchState.phase==="stopping"?"Minecraft is stopping":"Minecraft is running"}</b><span>{globalLaunchState.message}</span></div>}{updateInfo?.available && <div role="alert" style={{margin:"16px 28px 0",padding:"14px 18px",border:"1px solid rgba(100,160,255,.32)",borderRadius:14,background:"linear-gradient(110deg,rgba(45,105,190,.20),rgba(24,42,72,.72))",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap"}}><div style={{display:"flex",alignItems:"center",gap:12,minWidth:220}}><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b style={{display:"block"}}>Update available · NOVA {updateInfo.latestVersion}</b><span style={{fontSize:12,opacity:.78}}>The official NOVA installer will open. Follow its steps to install the update.</span></div></div><button className="primary-btn" onClick={handleInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Installing update…":"Retry update"}</button></div>}<div className="page-content">{page === "home" && <Home onNavigate={setPage} selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} versionsLoading={versionsLoading} loaderType={loaderType} setLoaderType={setLoaderType} launching={launching} onLaunch={handleLaunch} onLogin={handleLogin} onOfflineLogin={handleOfflineLogin} signedIn={signedIn} accountName={accountName} accountMode={accountMode} loginBusy={loginBusy} loginUrl={loginUrl} message={message}/>}<div style={{display:page==="mods"?"block":"none"}}><Catalog packs={false} active={page==="mods"} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div><div style={{display:page==="modpacks"?"block":"none"}}><Catalog packs={true} active={page==="modpacks"} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div>{page === "instances" && <LocalInstances versions={versions} memoryMb={memoryMb} setPage={setPage} launchState={globalLaunchState} setLaunchState={setGlobalLaunchStateAndPersist}/>}{page === "settings" && <SettingsPage memoryMb={memoryMb} setMemoryMb={setMemoryMb} updateInfo={updateInfo} updateBusy={updateBusy} updateError={updateError} onCheckUpdates={handleCheckUpdates} onInstallUpdate={handleInstallUpdate}/>}{!["home","mods","modpacks","instances","settings"].includes(page) && <EmptyPage page={page} setPage={setPage}/>}</div><footer className="main-footer"><span>© 2026 NOVA CLIENT</span><span>BUILT FOR THE NEXT SESSION <Sparkles size={12}/></span></footer></main>{installDialog&&downloadToastVisible&&<aside className="nova-download-toast" role="status" aria-live="polite">
     <div className="nova-download-toast-head"><div className={"nova-download-toast-icon"+(installDialog.done?(installDialog.error?" failed":" complete"):"")}><ArrowDownToLine size={17}/></div><div className="nova-download-toast-heading"><b>{installDialog.name}</b><span>{installDialog.done?(installDialog.error?"Installation failed":"Download complete"):installDialog.status||"Downloading files"}</span></div><button className="nova-download-toast-close" title="Hide notification (download continues)" onClick={()=>{setDownloadToastDismissed(true);setDownloadToastVisible(false);}}><X size={15}/></button></div>
     <div className="nova-download-toast-track"><div className={"nova-download-toast-fill"+(!installDialog.done?" active":"")+(installDialog.error?" failed":"")} style={{width:(installDialog.done?100:(typeof installDialog.progress==="number"?installDialog.progress:34))+"%"}}/></div>
     <div className="nova-download-toast-foot"><span>{typeof installDialog.progress==="number"?installDialog.progress+"%":installDialog.done?"Finished":"Working in background"}</span><button onClick={()=>setDownloadDetailsOpen(v=>!v)}>{downloadDetailsOpen?"Hide details":"Details"}</button></div>
