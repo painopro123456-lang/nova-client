@@ -7,6 +7,7 @@ NOVA Client is a Windows-first Minecraft Java launcher built with React, Vite, T
 - Microsoft account sign-in using the browser-based authorization-code + PKCE flow.
 - Offline profile sign-in for single-player and servers configured with online-mode disabled. Offline profiles are stored locally and retain their generated UUID between launches; they do not authenticate on online-mode servers.
 - Minecraft version discovery and Java/Minecraft preparation through the Rust launcher.
+- Quick-launch loader selection for Vanilla, Fabric, Forge, NeoForge, Quilt and Legacy Fabric; catalog filters target Modrinth and CurseForge.
 - Isolated instance folders and Modrinth/CurseForge modpack installation.
 - Modpack version selection, installation progress events and instance recovery from disk.
 - Process supervision, duplicate-launch protection and safe refusal to delete a running instance.
