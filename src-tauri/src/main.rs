@@ -831,6 +831,7 @@ async fn curseforge_search(
     packs: bool,
     index: u32,
     game_version: Option<String>,
+    mod_loader_type: Option<u32>,
 ) -> Result<Value, String> {
     let api_key = curseforge_api_key()?;
 
@@ -862,6 +863,12 @@ async fn curseforge_search(
     }
     if let Some(version) = game_version.as_deref().filter(|v| !v.trim().is_empty()) {
         request = request.query(&[("gameVersion", version)]);
+    }
+    if let Some(loader_type) = mod_loader_type {
+        if game_version.as_deref().filter(|version| !version.trim().is_empty()).is_none() {
+            return Err("Choose a Minecraft version before filtering CurseForge by mod loader.".into());
+        }
+        request = request.query(&[("modLoaderType", loader_type.to_string())]);
     }
 
     let response = request.send().await.map_err(|e| format!("Could not reach CurseForge: {e}"))?;
