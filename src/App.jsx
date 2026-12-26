@@ -17,6 +17,16 @@ const navGroups = [
   { label: "CLIENT", items: [{ id: "settings", label: "Settings", icon: Settings }] }
 ];
 
+const LAUNCH_LOADERS = [
+  { id: "vanilla", label: "Vanilla", description: "Clean profile" },
+  { id: "fabric", label: "Fabric", description: "Fast, lightweight mods" },
+  { id: "forge", label: "Forge", description: "Classic mod ecosystem" },
+  { id: "neoforge", label: "NeoForge", description: "Modern Forge community" },
+  { id: "quilt", label: "Quilt", description: "Open, community-led loader" },
+  { id: "legacyfabric", label: "Legacy Fabric", description: "Mods for older versions" }
+];
+const loaderLabel = id => LAUNCH_LOADERS.find(loader => loader.id === id)?.label || "Vanilla";
+const CURSEFORGE_LOADER_TYPES = { forge: 1, fabric: 4, quilt: 5, neoforge: 6 };
 
 function Sidebar({ page, setPage, signedIn, accountName, accountMode, onSignOut }) {
   return <aside className="sidebar nova-sidebar nova-sidebar-premium">
@@ -104,10 +114,10 @@ function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versi
     <section className="nova-section-head"><div><span className="eyebrow">READY WHEN YOU ARE</span><h2>Quick launch</h2><p>Choose your game version and loader.</p></div><button className="text-button" onClick={()=>onNavigate("instances")}>All instances <ArrowUpRight size={14}/></button></section>
     <section className="nova-launch-panel nova-launch-premium">
       <div className="nova-launch-icon"><Box size={24}/></div>
-      <div className="nova-launch-meta"><span>ACTIVE CONFIGURATION</span><b>{loaderType==="fabric"?"Fabric Minecraft":"Vanilla Minecraft"}</b><small>{selectedVersion||"Choose a game version"} · {loaderType==="fabric"?"Fabric Loader":"Clean profile"}</small></div>
+      <div className="nova-launch-meta"><span>ACTIVE CONFIGURATION</span><b>{loaderType==="vanilla"?"Vanilla Minecraft":`${loaderLabel(loaderType)} Minecraft`}</b><small>{selectedVersion||"Choose a game version"} · {LAUNCH_LOADERS.find(loader=>loader.id===loaderType)?.description||"Clean profile"}</small></div>
       <div className="nova-launch-controls">
         <label>GAME VERSION<select value={selectedVersion} onChange={e=>setSelectedVersion(e.target.value)} disabled={versionsLoading||versions.length===0}><option value="" disabled>{versionsLoading?"Loading…":"Choose version"}</option>{versions.map(v=><option key={v.id} value={v.id}>{v.id}{v.type==="snapshot"?" · Snapshot":""}</option>)}</select></label>
-        <label>MOD LOADER<select value={loaderType} onChange={e=>setLoaderType(e.target.value)}><option value="vanilla">Vanilla</option><option value="fabric">Fabric</option></select></label>
+        <label>MOD LOADER<select value={loaderType} onChange={e=>setLoaderType(e.target.value)}>{LAUNCH_LOADERS.map(loader=><option key={loader.id} value={loader.id}>{loader.label}</option>)}</select></label>
       </div>
       <button className="small-play" onClick={onLaunch} disabled={launching||!signedIn||versionsLoading||!selectedVersion}><Play size={15} fill="currentColor"/> Launch</button>
     </section>
@@ -123,6 +133,7 @@ function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versi
 function Catalog({ packs, active, memoryMb, signedIn, installDialog, setInstallDialog }) {
   const [q,setQ]=useState("");
   const [provider,setProvider]=useState("modrinth");
+  const [loaderFilter,setLoaderFilter]=useState("all");
   const [hits,setHits]=useState([]);
   const [hasNext,setHasNext]=useState(false);
   const [busy,setBusy]=useState(false);
@@ -150,14 +161,17 @@ function Catalog({ packs, active, memoryMb, signedIn, installDialog, setInstallD
         let results=[];
         let moreAvailable=false;
         if(provider==="modrinth") {
-          const p=new URLSearchParams({query:q,facets:JSON.stringify([[packs?"project_type:modpack":"project_type:mod"]]),limit:"24",offset:String(page*24)});
+          const facets=[[packs?"project_type:modpack":"project_type:mod"]];
+          if(loaderFilter!=="all")facets.push([`categories:${loaderFilter}`]);
+          const p=new URLSearchParams({query:q,facets:JSON.stringify(facets),limit:"24",offset:String(page*24)});
           const r=await fetch("https://api.modrinth.com/v2/search?"+p,{signal:ctrl.signal});
           if(!r.ok) throw new Error("Modrinth catalog request failed");
           const data=await r.json();
           results=(data.hits||[]).map(x=>({id:x.project_id,title:x.title,description:x.description,downloads:x.downloads,image:x.icon_url,url:"https://modrinth.com/"+(packs?"modpack/":"mod/")+x.slug}));
           moreAvailable=Number(data.total_hits||0)>(page*24+results.length);
         } else {
-          const data=await invoke("curseforge_search",{query:q,packs,index:page*24,gameVersion:null});
+          const modLoaderType=loaderFilter==="all"?null:(CURSEFORGE_LOADER_TYPES[loaderFilter]??null);
+          const data=await invoke("curseforge_search",{query:q,packs,index:page*24,gameVersion:selectedVersion||null,modLoaderType});
           results=(data.data||[]).map(x=>({id:String(x.id),title:x.name,description:x.summary||"No description provided.",downloads:x.downloadCount,image:x.logo?.thumbnailUrl,url:x.links?.websiteUrl||"https://www.curseforge.com/minecraft/"+(packs?"modpacks":"mc-mods")+"/"+x.slug}));
           moreAvailable=Number(data.pagination?.totalCount||0)>(page*24+results.length);
         }
@@ -166,7 +180,7 @@ function Catalog({ packs, active, memoryMb, signedIn, installDialog, setInstallD
       finally { if(!ctrl.signal.aborted) setBusy(false); }
     },250);
     return ()=>{clearTimeout(timer);ctrl.abort();};
-  },[q,packs,provider,page,active]);
+  },[q,packs,provider,page,active,loaderFilter,selectedVersion]);
 
   useEffect(()=>{try{localStorage.setItem("nova.installedPacks",JSON.stringify(installed))}catch(e){setPackActionMessage("Could not save installed modpack list: "+(e.message||e))}},[installed]);
   const choosePackVersion=async(project)=>{
@@ -287,6 +301,7 @@ function Catalog({ packs, active, memoryMb, signedIn, installDialog, setInstallD
       <div className="catalog-search"><Search size={17}/><input value={q} onChange={e=>{setQ(e.target.value);setPage(0);}} placeholder={packs?"Search modpacks, themes, adventures…":"Search mods, performance, shaders, utilities…"}/>{q&&<button className="clear-search" onClick={()=>{setQ("");setPage(0);}} aria-label="Clear search"><X size={14}/></button>}</div>
       <div className="catalog-source-pill"><span className="source-dot"/> {provider==="modrinth"?"MODRINTH INDEX":"CURSEFORGE API"}</div>
     </div>
+    <div className="catalog-loader-row"><span>LOADER</span><div role="group" aria-label="Filter by mod loader">{[["all","All loaders"],["fabric","Fabric"],["forge","Forge"],["neoforge","NeoForge"],["quilt","Quilt"]].map(([id,label])=><button type="button" key={id} className={loaderFilter===id?"loader-filter active":"loader-filter"} aria-pressed={loaderFilter===id} onClick={()=>{setLoaderFilter(id);setPage(0);}}>{label}</button>)}</div>{provider==="curseforge"&&loaderFilter!=="all"&&<small>Showing {loaderLabel(loaderFilter)} projects for Minecraft {selectedVersion||"latest"}</small>}</div>
     {busy&&<div className="catalog-state"><div className="loading-orbit"/><b>Finding great projects</b><span>Searching {provider==="modrinth"?"Modrinth":"CurseForge"}…</span></div>}
     {error&&<div className="catalog-note error"><CircleHelp size={16}/><span>{error}</span></div>}
     {packActionMessage&&<div className="catalog-note"><span>{packActionMessage}</span></div>}
@@ -532,7 +547,7 @@ function LocalInstances({ versions, memoryMb, setPage, launchState, setLaunchSta
     {showCustom&&<div className="custom-instance-backdrop" role="presentation" onClick={()=>setShowCustom(false)}><section className="custom-instance-dialog" role="dialog" aria-modal="true" aria-labelledby="custom-instance-title" onClick={e=>e.stopPropagation()}>
       <div className="custom-dialog-top"><div><div className="eyebrow">NOVA INSTANCE BUILDER</div><h2 id="custom-instance-title">Create custom instance</h2><p>Choose a Minecraft version, pick a loader, and give this profile a name.</p></div><button className="icon-btn" onClick={()=>setShowCustom(false)} aria-label="Close"><X size={17}/></button></div>
       <div className="custom-form-grid"><label className="custom-field custom-name-field"><span>INSTANCE NAME</span><input autoFocus value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&add()} placeholder="e.g. Survival, PvP, Modded"/></label>
-      <label className="custom-field"><span>MOD LOADER</span><select value={loader} onChange={e=>setLoader(e.target.value)}><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="vanilla">Vanilla</option></select></label></div>
+      <label className="custom-field"><span>MOD LOADER</span><select value={loader} onChange={e=>setLoader(e.target.value)}><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="legacyfabric">Legacy Fabric</option><option value="vanilla">Vanilla</option></select></label></div>
       <div className="custom-version-head"><div><div className="eyebrow">GAME VERSION</div><b>Choose your Minecraft version</b></div><span>{visibleVersions.length} available</span></div>
       <div className="custom-version-tools"><div className="custom-version-search"><Search size={15}/><input value={versionSearch} onChange={e=>setVersionSearch(e.target.value)} placeholder="Search versions…"/></div><div className="custom-version-filters"><button className={versionFilter==="release"?"selected":""} onClick={()=>setVersionFilter("release")}>Releases</button><button className={versionFilter==="snapshot"?"selected":""} onClick={()=>setVersionFilter("snapshot")}>Snapshots</button><button className={versionFilter==="all"?"selected":""} onClick={()=>setVersionFilter("all")}>All</button></div></div>
       <div className="custom-version-list">{visibleVersions.map(v=><button key={v.id} className={"custom-version-option"+(version===v.id?" selected":"")} onClick={()=>setVersion(v.id)}><span className="version-option-icon"><Box size={15}/></span><span className="version-option-copy"><b>{v.id}</b><small>{v.type==="snapshot"?"Snapshot":"Stable release"}</small></span>{version===v.id?<CheckCircle2 size={17}/>:<span className="version-option-radio"/>}</button>)}
@@ -654,9 +669,10 @@ export default function App() {
   const [selectedVersion, setSelectedVersion] = useState("");
   const [versions, setVersions] = useState([]);
   const [versionsLoading, setVersionsLoading] = useState(true);
-  const [loaderType, setLoaderType] = useState("vanilla");
+  const [loaderType, setLoaderType] = useState(()=>{try{const saved=localStorage.getItem("nova.loaderType");return LAUNCH_LOADERS.some(loader=>loader.id===saved)?saved:"vanilla";}catch{return "vanilla";}});
   const [memoryMb, setMemoryMb] = useState(()=>{try{const n=Number(localStorage.getItem("nova.ramMb")||2048);return [2048,3072,4096,6144,8192].includes(n)?n:2048;}catch{return 2048;}});
   useEffect(()=>{try{localStorage.setItem("nova.ramMb",String(memoryMb));}catch{}},[memoryMb]);
+  useEffect(()=>{try{localStorage.setItem("nova.loaderType",loaderType);}catch{}},[loaderType]);
   useEffect(()=>{
     let alive=true;
     let unlisten;
@@ -816,7 +832,7 @@ export default function App() {
   };
   const titles = { home: ["Overview", "Everything you need, in one place."], instances: ["Instances", "Your game versions, neatly organized."], mods: ["Mods", "Build the Minecraft setup you want."], modpacks: ["Modpacks", "Discover a new way to play."], settings: ["Settings", "Make NOVA feel like yours."] };
   const [title, subtitle] = titles[page] || titles.home;
-  return <div className="app-shell"><Sidebar page={page} setPage={setPage} signedIn={signedIn} accountName={accountName} accountMode={accountMode} onSignOut={handleSignOut}/><main className="main-area"><Topbar title={title} subtitle={subtitle} hasDownloads={Boolean(installDialog)} onShowDownloads={()=>{setDownloadToastVisible(true);setDownloadDetailsOpen(true);}}/>{globalLaunchState&&["starting","running","stopping"].includes(globalLaunchState.phase)&&<div className={"nova-global-launch-status phase-"+globalLaunchState.phase} role="status"><span className="nova-global-launch-dot"/><b>{globalLaunchState.phase==="starting"?"Minecraft is launching":globalLaunchState.phase==="stopping"?"Minecraft is stopping":"Minecraft is running"}</b><span>{globalLaunchState.message}</span></div>}{updateInfo?.available && <div role="alert" style={{margin:"16px 28px 0",padding:"14px 18px",border:"1px solid rgba(100,160,255,.32)",borderRadius:14,background:"linear-gradient(110deg,rgba(45,105,190,.20),rgba(24,42,72,.72))",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap"}}><div style={{display:"flex",alignItems:"center",gap:12,minWidth:220}}><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b style={{display:"block"}}>Update available · NOVA {updateInfo.latestVersion}</b><span style={{fontSize:12,opacity:.78}}>The official NOVA installer will open. Follow its steps to install the update.</span></div></div><button className="primary-btn" onClick={handleInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Installing update…":"Retry update"}</button></div>}<div className="page-content">{page === "home" && <Home onNavigate={setPage} selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} versionsLoading={versionsLoading} loaderType={loaderType} setLoaderType={setLoaderType} launching={launching} onLaunch={handleLaunch} onLogin={handleLogin} onOfflineLogin={handleOfflineLogin} signedIn={signedIn} accountName={accountName} accountMode={accountMode} loginBusy={loginBusy} loginUrl={loginUrl} message={message}/>}<div style={{display:page==="mods"?"block":"none"}}><Catalog packs={false} active={page==="mods"} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div><div style={{display:page==="modpacks"?"block":"none"}}><Catalog packs={true} active={page==="modpacks"} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div>{page === "instances" && <LocalInstances versions={versions} memoryMb={memoryMb} setPage={setPage} launchState={globalLaunchState} setLaunchState={setGlobalLaunchStateAndPersist}/>}{page === "settings" && <SettingsPage memoryMb={memoryMb} setMemoryMb={setMemoryMb} updateInfo={updateInfo} updateBusy={updateBusy} updateError={updateError} onCheckUpdates={handleCheckUpdates} onInstallUpdate={handleInstallUpdate}/>}{!["home","mods","modpacks","instances","settings"].includes(page) && <EmptyPage page={page} setPage={setPage}/>}</div><footer className="main-footer"><span>© 2026 NOVA CLIENT</span><span>BUILT FOR THE NEXT SESSION <Sparkles size={12}/></span></footer></main>{installDialog&&downloadToastVisible&&<aside className="nova-download-toast" role="status" aria-live="polite">
+  return <div className="app-shell"><Sidebar page={page} setPage={setPage} signedIn={signedIn} accountName={accountName} accountMode={accountMode} onSignOut={handleSignOut}/><main className="main-area"><Topbar title={title} subtitle={subtitle} hasDownloads={Boolean(installDialog)} onShowDownloads={()=>{setDownloadToastVisible(true);setDownloadDetailsOpen(true);}}/>{globalLaunchState&&["starting","running","stopping"].includes(globalLaunchState.phase)&&<div className={"nova-global-launch-status phase-"+globalLaunchState.phase} role="status"><span className="nova-global-launch-dot"/><b>{globalLaunchState.phase==="starting"?"Minecraft is launching":globalLaunchState.phase==="stopping"?"Minecraft is stopping":"Minecraft is running"}</b><span>{globalLaunchState.message}</span></div>}{updateInfo?.available && <div role="alert" style={{margin:"16px 28px 0",padding:"14px 18px",border:"1px solid rgba(100,160,255,.32)",borderRadius:14,background:"linear-gradient(110deg,rgba(45,105,190,.20),rgba(24,42,72,.72))",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap"}}><div style={{display:"flex",alignItems:"center",gap:12,minWidth:220}}><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b style={{display:"block"}}>Update available · NOVA {updateInfo.latestVersion}</b><span style={{fontSize:12,opacity:.78}}>The official NOVA installer will open. Follow its steps to install the update.</span></div></div><button className="primary-btn" onClick={handleInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Installing update…":"Retry update"}</button></div>}<div className="page-content">{page === "home" && <Home onNavigate={setPage} selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} versionsLoading={versionsLoading} loaderType={loaderType} setLoaderType={setLoaderType} launching={launching} onLaunch={handleLaunch} onLogin={handleLogin} onOfflineLogin={handleOfflineLogin} signedIn={signedIn} accountName={accountName} accountMode={accountMode} loginBusy={loginBusy} loginUrl={loginUrl} message={message}/>}<div style={{display:page==="mods"?"block":"none"}}><Catalog packs={false} active={page==="mods"} selectedVersion={selectedVersion} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div><div style={{display:page==="modpacks"?"block":"none"}}><Catalog packs={true} active={page==="modpacks"} selectedVersion={selectedVersion} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div>{page === "instances" && <LocalInstances versions={versions} memoryMb={memoryMb} setPage={setPage} launchState={globalLaunchState} setLaunchState={setGlobalLaunchStateAndPersist}/>}{page === "settings" && <SettingsPage memoryMb={memoryMb} setMemoryMb={setMemoryMb} updateInfo={updateInfo} updateBusy={updateBusy} updateError={updateError} onCheckUpdates={handleCheckUpdates} onInstallUpdate={handleInstallUpdate}/>}{!["home","mods","modpacks","instances","settings"].includes(page) && <EmptyPage page={page} setPage={setPage}/>}</div><footer className="main-footer"><span>© 2026 NOVA CLIENT</span><span>BUILT FOR THE NEXT SESSION <Sparkles size={12}/></span></footer></main>{installDialog&&downloadToastVisible&&<aside className="nova-download-toast" role="status" aria-live="polite">
     <div className="nova-download-toast-head"><div className={"nova-download-toast-icon"+(installDialog.done?(installDialog.error?" failed":" complete"):"")}><ArrowDownToLine size={17}/></div><div className="nova-download-toast-heading"><b>{installDialog.name}</b><span>{installDialog.done?(installDialog.error?"Installation failed":"Download complete"):installDialog.status||"Downloading files"}</span></div><button className="nova-download-toast-close" title="Hide notification (download continues)" onClick={()=>{setDownloadToastDismissed(true);setDownloadToastVisible(false);}}><X size={15}/></button></div>
     <div className="nova-download-toast-track"><div className={"nova-download-toast-fill"+(!installDialog.done?" active":"")+(installDialog.error?" failed":"")} style={{width:(installDialog.done?100:(typeof installDialog.progress==="number"?installDialog.progress:34))+"%"}}/></div>
     <div className="nova-download-toast-foot"><span>{typeof installDialog.progress==="number"?installDialog.progress+"%":installDialog.done?"Finished":"Working in background"}</span><button onClick={()=>setDownloadDetailsOpen(v=>!v)}>{downloadDetailsOpen?"Hide details":"Details"}</button></div>
