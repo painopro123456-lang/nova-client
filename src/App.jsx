@@ -130,7 +130,7 @@ function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versi
     </section>
   </div>;
 }
-function Catalog({ packs, active, memoryMb, signedIn, installDialog, setInstallDialog }) {
+function Catalog({ packs, active, selectedVersion, memoryMb, signedIn, installDialog, setInstallDialog }) {
   const [q,setQ]=useState("");
   const [provider,setProvider]=useState("modrinth");
   const [loaderFilter,setLoaderFilter]=useState("all");
