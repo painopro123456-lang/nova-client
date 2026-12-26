@@ -1445,3 +1445,141 @@ button,input,select,textarea{font-size:inherit}
   font-size:11px;
   line-height:1.5;
 }
+
+
+/* NOVA studio refresh: cohesive surfaces, stronger focus states, and compact loader controls. */
+:root{
+  --nova-ink:#080d11;
+  --nova-surface:#10171b;
+  --nova-surface-raised:#151e22;
+  --nova-accent:#b8ef77;
+  --nova-accent-strong:#d0ff8a;
+  --nova-cyan:#84d8d2;
+  --line:rgba(204,224,216,.11);
+  --muted:#9aa8a5;
+}
+body{
+  background:
+    radial-gradient(ellipse at 78% -12%,rgba(125,173,112,.17),transparent 40%),
+    radial-gradient(ellipse at 8% 94%,rgba(72,151,136,.09),transparent 34%),
+    var(--nova-ink);
+}
+.sidebar{
+  background:linear-gradient(180deg,#101819f5,#0b1113f7);
+  border-right-color:rgba(195,222,211,.1);
+  box-shadow:14px 0 42px #0003;
+}
+.nova-brand-symbol{
+  color:#17201a!important;
+  background:linear-gradient(145deg,#dcff9f,#7fcf90)!important;
+  box-shadow:0 7px 28px rgba(147,219,135,.2)!important;
+}
+.nova-brand-word span{color:#8b9e96!important}
+.nova-profile,.nova-launch-panel,.nova-feature-tile,.nova-settings-card,.nova-instance-create-panel{
+  background:linear-gradient(145deg,rgba(23,34,34,.96),rgba(15,23,25,.97))!important;
+  border-color:rgba(193,225,206,.12)!important;
+}
+.nav-item.active{
+  color:#e6ffce!important;
+  background:linear-gradient(95deg,rgba(168,232,112,.17),rgba(103,194,145,.055))!important;
+  box-shadow:inset 2px 0 #b8ef77,0 6px 22px #0002!important;
+}
+.nav-item.active svg,.nova-nav-active{color:#b8ef77!important}
+.nova-sidebar-status .status-pulse,.nova-top-status i{background:#8edc9b!important;box-shadow:0 0 11px #8edc9b77}
+.nova-topbar{background:rgba(11,17,19,.72);backdrop-filter:blur(18px)}
+.nova-world-hero{
+  border-color:rgba(203,235,168,.23)!important;
+  border-radius:23px!important;
+  background:linear-gradient(112deg,#17251d 0%,#172820 49%,#102021 100%)!important;
+  box-shadow:0 28px 75px #0004,inset 0 1px #ffffff0c!important;
+}
+.nova-world-hero:before{
+  background:radial-gradient(ellipse at 80% 46%,rgba(173,226,121,.2),transparent 42%),linear-gradient(115deg,rgba(222,247,181,.05),transparent 48%)!important;
+}
+.nova-world-copy h2{letter-spacing:-.045em!important}
+.nova-world-copy h2 em{
+  background:linear-gradient(100deg,#e7f8c9,#b9e77b 58%,#80d7ad)!important;
+  background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;
+}
+.nova-world-copy .nova-hero-kicker,.nova-world-footer svg{color:#c7ed96!important}
+.nova-world-footer{border-color:#ddf1d01c!important;color:#9bb09e!important}
+.primary-btn,.small-play{
+  background:linear-gradient(120deg,#d2ff91,#91d58e)!important;
+  border-color:#dcffa7!important;color:#162016!important;
+  box-shadow:0 6px 24px rgba(146,221,135,.18)!important;
+}
+.primary-btn:hover,.small-play:hover{filter:brightness(1.06)!important}
+.secondary-btn{border-color:rgba(201,224,214,.15)!important;background:rgba(255,255,255,.045)!important}
+.secondary-btn:hover{background:rgba(255,255,255,.085)!important}
+.nova-launch-panel{border-radius:15px!important;box-shadow:0 13px 32px #0002!important}
+.nova-launch-icon,.nova-tile-top>span,.nova-create-icon{
+  background:rgba(184,239,119,.12)!important;color:#c7f18c!important;
+}
+.nova-launch-controls label{
+  color:#9daaa2!important;font-size:9px!important;letter-spacing:.1em!important;
+}
+.nova-launch-controls select,.custom-field select,.custom-field input,.custom-version-search{
+  border-color:rgba(198,226,207,.14)!important;background:#0c1314!important;color:#eef4e8!important;
+  border-radius:9px!important;
+}
+.nova-launch-controls select:focus,.custom-field select:focus,.custom-field input:focus{
+  border-color:#b8ef7788!important;box-shadow:0 0 0 3px #b8ef7718!important;
+}
+.nova-feature-tile{border-radius:15px!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+.nova-feature-tile:hover{transform:translateY(-3px)!important;border-color:#b8ef7755!important;box-shadow:0 18px 42px #0003!important}
+.catalog-provider{background:#0e1517!important;border-color:rgba(199,225,209,.13)!important}
+.provider-choice.selected{
+  color:#e2ffd0!important;background:linear-gradient(130deg,#b8ef7722,#7acfa212)!important;
+  box-shadow:inset 0 0 0 1px #b8ef7755!important;
+}
+.catalog-search{background:#101719!important;border-color:rgba(201,223,213,.13)!important}
+.catalog-search:focus-within{border-color:#b8ef7788!important;box-shadow:0 0 0 3px #b8ef7715!important}
+.catalog-meta a,.text-button{color:#c2ee8e!important}
+.catalog-card{background:linear-gradient(150deg,#17201f,#101718)!important;border-color:rgba(194,224,205,.12)!important;border-radius:15px!important}
+.catalog-card:hover{border-color:#b8ef7755!important;box-shadow:0 17px 36px #0004!important}
+.catalog-placeholder,.empty-library{background:#b8ef7717!important;color:#c7f18c!important}
+.catalog-state{background:rgba(255,255,255,.018)!important;border-color:rgba(201,224,213,.16)!important}
+.loading-orbit{border-top-color:#b8ef77!important}
+.catalog-note{background:#11191a!important;border-color:rgba(198,225,209,.12)!important;color:#cad6ce!important}
+.catalog-note.error{background:#331b1d!important;border-color:#8f424b!important;color:#ffc2c5!important}
+.pack-version-dialog,.custom-instance-dialog{
+  border-color:rgba(195,226,205,.18)!important;
+  background:radial-gradient(ellipse at 94% 0%,rgba(163,220,117,.12),transparent 40%),linear-gradient(155deg,#182120,#101718 72%)!important;
+}
+.pack-version-option.selected,.custom-version-option.selected{
+  border-color:#b8ef7780!important;background:linear-gradient(100deg,#b8ef771b,#75cfc80b)!important;
+}
+.pack-version-option:hover,.custom-version-option:hover{border-color:#b8ef7750!important}
+.pack-version-option.selected .pack-version-radio{border-color:#b8ef77!important;color:#d4ff9d!important}
+.version-option-icon{background:#b8ef7717!important;color:#c4ee93!important}
+.catalog-loader-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:-5px 0 16px;padding:11px 12px;
+  border:1px solid rgba(195,222,211,.1);border-radius:11px;
+  background:linear-gradient(115deg,rgba(17,25,26,.9),rgba(15,22,24,.72));
+}
+.catalog-loader-row>span{font-size:8px;font-weight:800;letter-spacing:1.3px;color:#7e9087;margin-right:2px}
+.catalog-loader-row>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.loader-filter{
+  height:28px;padding:0 10px;border:1px solid transparent;border-radius:7px;
+  background:transparent;color:#9aa8a1;font-size:9px;font-weight:650;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.loader-filter:hover{background:#ffffff09;color:#ecf5e9}
+.loader-filter.active{
+  color:#e4ffd1;border-color:#b8ef773b;
+  background:linear-gradient(120deg,#b8ef771a,#7acfa20b);
+}
+.catalog-loader-row>small{margin-left:auto;color:#8e9a93;font-size:9px}
+.catalog-pagination .secondary-btn:disabled{opacity:.38!important}
+.nova-settings-card{border-radius:15px!important}
+.nova-instance-card,.instance-card{border-color:rgba(194,224,205,.12)!important}
+@media(max-width:760px){
+  .nova-world-hero{border-radius:18px!important}
+  .nova-launch-panel{gap:12px!important}
+  .catalog-loader-row{align-items:flex-start}
+  .catalog-loader-row>small{width:100%;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .nova-feature-tile,.catalog-card,.primary-btn,.small-play{transition:none!important}
+}
