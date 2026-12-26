@@ -468,3 +468,164 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* NOVA layout redesign: new proportions and hierarchy, preserving the existing lime palette. */
+:root{--nova-lime:#c9ff62;--nova-green:#8ed9a0;--nova-blue:#81d9d1;--nova-bg:#0b1110;--nova-panel:#121918}
+.app-shell{background:transparent}
+.sidebar.nova-sidebar{width:232px;padding:20px 13px 13px}
+.nova-brand{margin-bottom:23px}
+.nova-profile{margin-bottom:20px}
+.nova-navigation .nav-item{min-height:39px}
+.main-area{margin-left:232px;width:calc(100% - 232px)}
+.nova-topbar{height:78px;padding:12px clamp(20px,3vw,40px)}
+.page-content{width:min(1380px,100%);padding:23px clamp(19px,3vw,40px) 32px}
+.nova-page-heading h1{font-size:21px}
+.nova-home-premium{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.nova-welcome-strip{margin-bottom:10px}
+.nova-world-hero{
+  min-height:380px;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);
+  border-radius:18px;box-shadow:0 18px 55px #0003,inset 0 1px #ffffff0a!important
+}
+.nova-world-copy{padding:38px 32px 72px;max-width:620px}
+.nova-world-copy h2{font-size:clamp(40px,4vw,54px);margin:18px 0 12px;letter-spacing:-.055em}
+.nova-world-copy>p{font-size:11px;max-width:370px}
+.nova-world-scene{min-height:330px}
+.nova-world-footer{left:32px;right:32px;height:42px}
+.nova-world-footer span{font-size:7px}
+.nova-section-head{margin:25px 0 11px}
+.nova-section-head h2{font-size:17px}
+.nova-launch-panel{
+  grid-template-columns:48px minmax(155px,.9fr) minmax(350px,1.6fr) 94px;
+  min-height:82px;padding:13px 14px;gap:13px;
+  border-radius:12px!important;background:#111918!important;
+}
+.nova-launch-controls{grid-template-columns:1fr 1fr;gap:12px}
+.nova-launch-controls select{height:34px}
+.nova-launch-panel .small-play{grid-column:auto;min-width:94px}
+.nova-feature-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:11px}
+.nova-feature-tile{min-height:132px;padding:13px;border-radius:12px!important}
+.nova-feature-tile>div:nth-child(2){margin-top:12px}
+.nova-discovery-page{padding:0 0 20px}
+.nova-discovery-page .nova-discovery-hero{
+  min-height:250px;grid-template-columns:minmax(0,1.12fr) minmax(270px,.88fr);
+  padding:27px 30px;margin-bottom:21px;border-radius:17px
+}
+.nova-discovery-copy h2{font-size:clamp(30px,3vw,39px);margin:12px 0 8px}
+.nova-discovery-copy>p{font-size:10px}
+.nova-discovery-tags{margin-top:15px}
+.nova-discovery-tags>span{font-size:7px;padding:6px 8px}
+.nova-discovery-showcase{min-height:186px;border-radius:12px}
+.catalog-section-head{margin:18px 0 10px}
+.catalog-section-head h3{font-size:16px}
+.catalog-search-row{margin:10px 0}
+.catalog-search{height:39px}
+.catalog-loader-row{padding:7px 9px;margin-bottom:11px}
+.catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.catalog-card{padding:9px;border-radius:11px!important;min-height:0}
+.project-card-top{height:96px;border-radius:8px}
+.catalog-card h3{font-size:10px;margin:8px 0 4px}
+.catalog-card>p{font-size:8px;line-height:1.5;min-height:36px}
+.catalog-meta{margin-top:7px;padding-top:7px}
+.pack-install-row{margin-top:8px}
+.pack-install-row .primary-btn{height:31px;font-size:8px}
+.catalog-pagination{margin:15px 0 2px}
+.nova-instances-hero{
+  grid-template-columns:minmax(0,1.25fr) minmax(255px,.75fr);
+  padding:20px 22px;margin-bottom:17px;border-radius:14px
+}
+.nova-instances-copy h2{font-size:clamp(27px,2.8vw,35px)}
+.nova-instance-metrics{gap:21px;margin-top:14px}
+.nova-instance-create-panel{padding:13px;border-radius:11px}
+.nova-instance-library-bar{display:flex;align-items:center;justify-content:space-between}
+.nova-instances-page .section-heading{margin:19px 0 9px}
+.instance-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.instance-card{padding:10px;gap:10px}
+.instance-card-art{width:42px;height:42px}
+.instance-card-copy>b{font-size:10px}
+.instance-card-copy>span{font-size:8px}
+.nova-settings-heading{padding:20px 23px;margin-bottom:12px;border-radius:13px}
+.nova-settings-layout{grid-template-columns:158px minmax(0,1fr);gap:11px}
+.nova-settings-rail{top:89px;padding:7px;border-radius:10px}
+.nova-settings-summary{padding:10px 12px}
+.nova-settings-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.nova-settings-card{padding:11px;border-radius:10px!important}
+.nova-settings-card h3{font-size:11px}
+.nova-settings-card>p{font-size:8px;min-height:38px}
+.nova-settings-card>small{font-size:7px}
+.nova-danger-card{grid-column:auto}
+.nova-settings-actions{flex-wrap:wrap}
+.nova-settings-actions button{font-size:7px}
+.nova-pack-manager{width:min(1000px,calc(100vw - 48px));padding:17px;border-radius:14px!important}
+.nova-pack-manager-head{padding-bottom:11px}
+.nova-pack-tabs{margin:10px 0}
+.nova-pack-content{gap:15px}
+.nova-pack-summary{padding:10px}
+.nova-pack-file-head,.nova-pack-file-row{padding:9px 12px}
+.nova-page-intro h2{font-size:26px}
+.nova-page-intro p{font-size:9px}
+.custom-instance-dialog{width:min(620px,calc(100vw - 28px));border-radius:14px!important}
+.pack-version-dialog{width:min(530px,calc(100vw - 28px));border-radius:14px!important}
+.nova-download-toast{width:min(390px,calc(100vw - 28px));padding:13px}
+@media(max-width:1180px){
+  .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nova-launch-panel{grid-template-columns:44px minmax(130px,.8fr) minmax(300px,1.4fr) 85px;gap:9px}
+  .nova-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .instance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nova-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nova-danger-card{grid-column:1/-1}
+}
+@media(max-width:920px){
+  .sidebar.nova-sidebar{width:205px}
+  .main-area{margin-left:205px;width:calc(100% - 205px)}
+  .nova-world-hero{grid-template-columns:1fr 0.78fr}
+  .nova-world-copy{padding-left:24px;padding-right:18px}
+  .nova-world-copy h2{font-size:42px}
+  .nova-launch-panel{grid-template-columns:42px minmax(0,1fr) minmax(270px,1.3fr)}
+  .nova-launch-panel .small-play{grid-column:3;justify-self:end}
+  .nova-discovery-page .nova-discovery-hero{grid-template-columns:1fr .75fr;padding:20px}
+}
+@media(max-width:760px){
+  .sidebar.nova-sidebar{width:auto}
+  .main-area{margin-left:0;width:100%}
+  .nova-topbar{height:72px}
+  .page-content{padding:15px 13px 24px}
+  .nova-world-hero{grid-template-columns:1fr;min-height:0}
+  .nova-world-copy{padding:26px 18px 69px}
+  .nova-world-copy h2{font-size:41px}
+  .nova-world-scene{inset:auto 0 43px 42%;height:200px;min-height:0}
+  .nova-world-footer{left:17px;right:17px;height:39px}
+  .nova-world-footer span{font-size:6px}
+  .nova-world-footer span:last-child{display:none}
+  .nova-launch-panel{grid-template-columns:42px 1fr;padding:10px;gap:9px}
+  .nova-launch-controls{grid-column:1/-1}
+  .nova-launch-panel .small-play{grid-column:1/-1;width:100%}
+  .nova-discovery-page .nova-discovery-hero{grid-template-columns:1fr;min-height:0;padding:18px}
+  .nova-discovery-copy h2{font-size:31px}
+  .nova-discovery-showcase{min-height:145px}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .instance-grid{grid-template-columns:1fr}
+  .nova-instances-hero{grid-template-columns:1fr}
+  .nova-settings-layout{grid-template-columns:1fr}
+  .nova-settings-rail{position:static;display:flex;overflow:auto;gap:3px}
+  .nova-settings-rail-label,.nova-settings-rail-note{display:none}
+  .nova-settings-rail>a{white-space:nowrap}
+}
+@media(max-width:480px){
+  .nova-world-copy{padding-left:14px;padding-right:14px}
+  .nova-world-copy h2{font-size:37px}
+  .nova-world-copy .nova-hero-actions{flex-direction:column}
+  .nova-world-copy .nova-hero-actions button{width:100%}
+  .nova-launch-controls{grid-template-columns:1fr}
+  .nova-feature-grid{gap:7px}
+  .nova-feature-tile{min-height:116px;padding:10px}
+  .nova-feature-tile p{font-size:8px}
+  .catalog-grid{grid-template-columns:1fr}
+  .project-card-top{height:115px}
+  .catalog-meta{flex-direction:row}
+  .nova-settings-grid{grid-template-columns:1fr}
+  .nova-danger-card{grid-column:auto}
+  .instance-card{flex-wrap:wrap}
+  .instance-card-actions{width:100%;justify-content:flex-end}
+  .nova-pack-manager{width:calc(100vw - 10px);max-height:calc(100dvh - 10px);padding:10px}
+}
