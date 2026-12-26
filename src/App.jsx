@@ -34,7 +34,7 @@ function Sidebar({ page, setPage, signedIn, accountName, accountMode, onSignOut 
     <div className="nova-profile"><div className="nova-avatar">{(accountName||"N").slice(0,1).toUpperCase()}</div><div className="nova-profile-copy"><b>{signedIn ? (accountName || "Microsoft account") : "Guest profile"}</b><span><i className={signedIn?"online":""}/>{signedIn ? (accountMode === "offline" ? "Offline profile" : "Microsoft connected") : "Account not connected"}</span></div><ChevronDown size={15}/></div>
     <div className="nova-side-overline">WORKSPACE</div>
     <nav className="nova-navigation">{navGroups.map(group => <section className="nav-group" key={group.label}><div className="nav-label">{group.label}</div>{group.items.map(item => <button key={item.id} className={page === item.id ? "nav-item active" : "nav-item"} title={item.label} aria-label={item.label} onClick={() => setPage(item.id)}><item.icon size={17}/><span>{item.label}</span>{item.id === "pvp" && <span className="nav-dot"/>}{page===item.id&&<i className="nova-nav-active"/>}</button>)}</section>)}</nav>
-    <div className="nova-sidebar-bottom"><div className="nova-sidebar-status"><span className="status-pulse"/><span>All systems operational</span></div>{signedIn && <button className="help-link" title="Sign out" aria-label="Sign out" onClick={onSignOut}>Sign out</button>}<button className="help-link" onClick={() => setPage("settings")}><Settings size={15}/> Preferences & support</button><div className="nova-sidebar-foot"><span>NOVA CLIENT</span><b>0.1.329</b></div></div>
+    <div className="nova-sidebar-bottom"><div className="nova-sidebar-status"><span className="status-pulse"/><span>All systems operational</span></div>{signedIn && <button className="help-link" title="Sign out" aria-label="Sign out" onClick={onSignOut}>Sign out</button>}<button className="help-link" onClick={() => setPage("settings")}><Settings size={15}/> Preferences & support</button><div className="nova-sidebar-foot"><span>NOVA CLIENT</span><b>0.1.330</b></div></div>
   </aside>;
 }
 function Topbar({ title, subtitle, onShowDownloads, hasDownloads }) {
@@ -57,76 +57,72 @@ function Home({ onNavigate, selectedVersion, setSelectedVersion, versions, versi
     }
   };
 
-  return <div className="nova-home nova-home-premium">
-    <div className="nova-welcome-strip"><div><i/> NOVA / MINECRAFT JAVA <span>/</span> YOUR SPACE</div><small>DESKTOP EDITION · 0.1.329</small></div>
-    <section className="nova-world-hero">
-      <div className="nova-world-copy">
-        <div className="nova-hero-kicker"><Sparkles size={14}/> THE WORLD IS YOURS TO SHAPE</div>
-        <h2>Every world.<br/><em>One home.</em></h2>
-        <p>Launch Minecraft, build your perfect mod setup, and keep every version organised in one beautifully simple place.</p>
-        <div className="nova-hero-actions">
-          <button className="primary-btn nova-play-main" onClick={onLaunch} disabled={launching || !signedIn || versionsLoading || !selectedVersion}><Play size={16} fill="currentColor"/>{launching ? "Preparing Minecraft…" : "Play Minecraft"}<ArrowUpRight size={15}/></button>
-          <button className="secondary-btn nova-manage-btn" onClick={()=>onNavigate("instances")}>Manage instances <ArrowUpRight size={14}/></button>
+  return <div className="nova-home nova-command-center">
+    <div className="nova-welcome-strip nova-command-strip"><div><i/> NOVA CLIENT <span>/</span> COMMAND CENTER</div><small>DESKTOP EDITION · 0.1.330</small></div>
+
+    <section className="nova-overview-hero">
+      <div className="nova-overview-copy">
+        <div className="nova-hero-kicker"><Sparkles size={14}/> YOUR NEXT SESSION STARTS HERE</div>
+        <h2>Make Minecraft<br/><em>your own.</em></h2>
+        <p>One place for your game profiles, loaders, modpacks, and mods. Set up a world and get straight to playing.</p>
+        <div className="nova-overview-proof">
+          <span><i/> JAVA EDITION</span><span><i/> SIX LOADERS</span><span><i/> MODRINTH + CURSEFORGE</span>
         </div>
-        <div className="nova-hero-account">{signedIn?<><CheckCircle2 size={14}/> {accountMode === "offline" ? "Using offline profile" : "Signed in as"} <b>{accountName||"Minecraft player"}</b></>:<><ShieldCheck size={14}/> Connect your Microsoft account <button onClick={onLogin} disabled={loginBusy}>{loginBusy?"Connecting…":"Sign in with Microsoft"}</button></>}</div>
-        {loginUrl&&!signedIn&&<a className="text-button" href={loginUrl} target="_blank" rel="noreferrer">Continue Microsoft sign-in ↗</a>}
+      </div>
+      <div className="nova-overview-visual" aria-hidden="true">
+        <div className="nova-overview-glow"/>
+        <div className="nova-overview-sun"/>
+        <div className="nova-overview-mountain mountain-back"/>
+        <div className="nova-overview-mountain mountain-front"/>
+        <div className="nova-overview-tower"/>
+        <div className="nova-overview-cube cube-one"/>
+        <div className="nova-overview-cube cube-two"/>
+        <div className="nova-overview-coordinate">WORLD / 001</div>
+      </div>
+      <aside className="nova-account-card">
+        <div className="nova-account-card-top"><span className="eyebrow">PLAYER PROFILE</span><span className={signedIn?"nova-account-live":"nova-account-offline"}><i/>{signedIn?"READY":"GUEST"}</span></div>
+        <div className="nova-account-identity"><div className="nova-account-avatar">{signedIn?(accountName||"N").slice(0,1).toUpperCase():"N"}</div><div><b>{signedIn?(accountName||"Minecraft player"):"Connect your account"}</b><span>{signedIn?(accountMode==="offline"?"Offline profile":"Microsoft account"):"Sign in to launch Minecraft"}</span></div></div>
+        {!signedIn&&<button className="primary-btn nova-connect-btn" onClick={onLogin} disabled={loginBusy}><ShieldCheck size={15}/>{loginBusy?"Connecting…":"Sign in with Microsoft"}<ArrowUpRight size={14}/></button>}
+        {loginUrl&&!signedIn&&<a className="nova-login-link" href={loginUrl} target="_blank" rel="noreferrer">Continue Microsoft sign-in <ArrowUpRight size={13}/></a>}
         <div className="nova-offline-account">
-          <button type="button" className="text-button" onClick={() => setOfflineAccountOpen(open => !open)}>
-            {offlineAccountOpen ? "Close offline sign-in" : "Use an offline account"}
+          <button type="button" className="nova-offline-toggle" onClick={() => setOfflineAccountOpen(open => !open)}>
+            {offlineAccountOpen ? "Close offline sign-in" : "Use an offline account"}<ArrowUpRight size={12}/>
           </button>
           {offlineAccountOpen && <form className="nova-offline-account-form" onSubmit={submitOfflineAccount}>
             <label htmlFor="nova-offline-username">OFFLINE USERNAME</label>
-            <input
-              id="nova-offline-username"
-              className="nova-offline-username"
-              type="text"
-              value={offlineUsername}
-              onChange={event => setOfflineUsername(event.target.value)}
-              placeholder="Enter a username"
-              autoComplete="off"
-              minLength={3}
-              maxLength={16}
-              pattern="[A-Za-z0-9_]{3,16}"
-              required
-            />
+            <input id="nova-offline-username" className="nova-offline-username" type="text" value={offlineUsername} onChange={event => setOfflineUsername(event.target.value)} placeholder="Enter a username" autoComplete="off" minLength={3} maxLength={16} pattern="[A-Za-z0-9_]{3,16}" required />
             <div className="nova-offline-account-actions">
-              <button className="primary-btn" type="submit" disabled={loginBusy || !/^[A-Za-z0-9_]{3,16}$/.test(offlineUsername.trim())}>
-                {loginBusy ? "Saving profile…" : "Continue offline"}
-              </button>
+              <button className="primary-btn" type="submit" disabled={loginBusy || !/^[A-Za-z0-9_]{3,16}$/.test(offlineUsername.trim())}>{loginBusy?"Saving profile…":"Continue offline"}</button>
               <button className="secondary-btn" type="button" onClick={() => setOfflineAccountOpen(false)}>Cancel</button>
             </div>
-            <p>Offline profiles work in single-player and on servers with online-mode disabled. They cannot join online-mode servers.</p>
+            <p>Offline profiles work in single-player and on servers with online-mode disabled.</p>
           </form>}
         </div>
-        {message&&<p className="launch-message" role="status">{message}</p>}
-      </div>
-      <div className="nova-world-scene" aria-hidden="true">
-        <div className="scene-sky-glow"/><div className="scene-sun"/>
-        <div className="scene-cloud scene-cloud-one"/><div className="scene-cloud scene-cloud-two"/>
-        <div className="scene-hill scene-hill-back"/><div className="scene-hill scene-hill-front"/>
-        <div className="scene-block scene-block-one"/><div className="scene-block scene-block-two"/><div className="scene-block scene-block-three"/>
-        <div className="scene-tree scene-tree-one"><i/><b/></div><div className="scene-tree scene-tree-two"><i/><b/></div>
-        <div className="scene-ground"/>
-        <div className="scene-caption"><span/> YOUR NEXT ADVENTURE</div><div className="scene-coordinate">NOVA WORLD / 001</div>
-      </div>
-      <div className="nova-world-footer"><span><ShieldCheck size={13}/> ACCOUNT PROTECTED</span><span><Gauge size={13}/> JAVA EDITION</span><span><Wifi size={13}/> COMMUNITY CONTENT</span></div>
+        {message&&<p className="nova-account-message" role="status">{message}</p>}
+      </aside>
     </section>
-    <section className="nova-section-head"><div><span className="eyebrow">READY WHEN YOU ARE</span><h2>Quick launch</h2><p>Choose your game version and loader.</p></div><button className="text-button" onClick={()=>onNavigate("instances")}>All instances <ArrowUpRight size={14}/></button></section>
-    <section className="nova-launch-panel nova-launch-premium">
-      <div className="nova-launch-icon"><Box size={24}/></div>
-      <div className="nova-launch-meta"><span>ACTIVE CONFIGURATION</span><b>{loaderType==="vanilla"?"Vanilla Minecraft":`${loaderLabel(loaderType)} Minecraft`}</b><small>{selectedVersion||"Choose a game version"} · {LAUNCH_LOADERS.find(loader=>loader.id===loaderType)?.description||"Clean profile"}</small></div>
-      <div className="nova-launch-controls">
-        <label>GAME VERSION<select value={selectedVersion} onChange={e=>setSelectedVersion(e.target.value)} disabled={versionsLoading||versions.length===0}><option value="" disabled>{versionsLoading?"Loading…":"Choose version"}</option>{versions.map(v=><option key={v.id} value={v.id}>{v.id}{v.type==="snapshot"?" · Snapshot":""}</option>)}</select></label>
-        <label>MOD LOADER<select value={loaderType} onChange={e=>setLoaderType(e.target.value)}>{LAUNCH_LOADERS.map(loader=><option key={loader.id} value={loader.id}>{loader.label}</option>)}</select></label>
-      </div>
-      <button className="small-play" onClick={onLaunch} disabled={launching||!signedIn||versionsLoading||!selectedVersion}><Play size={15} fill="currentColor"/> Launch</button>
+
+    <section className="nova-active-profile-row">
+      <div className="nova-active-profile-icon"><Layers3 size={19}/></div>
+      <div className="nova-active-profile-copy"><span className="eyebrow">ACTIVE GAME PROFILE</span><b>{selectedVersion||"Choose a Minecraft version"} <i>·</i> {loaderLabel(loaderType)}</b><small>{LAUNCH_LOADERS.find(loader=>loader.id===loaderType)?.description||"Select a loader in the taskbar below"}</small></div>
+      <div className="nova-active-profile-separator"/>
+      <div className="nova-active-profile-tip"><span className="nova-profile-ready-dot"/><span><b>{versionsLoading?"Loading versions…":selectedVersion?"Ready to configure":"Choose a version"}</b><small>Version and loader are saved with NOVA</small></span></div>
+      <button className="secondary-btn nova-manage-btn" onClick={()=>onNavigate("instances")}>Manage instances <ArrowUpRight size={14}/></button>
     </section>
-    <section className="nova-section-head"><div><span className="eyebrow">MAKE IT YOURS</span><h2>Explore your toolkit</h2><p>Everything you need to shape your Minecraft experience.</p></div></section>
-    <section className="nova-feature-grid nova-feature-premium">
-      <button className="nova-feature-tile tile-mods" onClick={()=>onNavigate("mods")}><div className="nova-tile-top"><span><Blocks size={19}/></span><ArrowUpRight size={16}/></div><div><b>Mod library</b><p>Discover useful additions and upgrades.</p></div><small>DISCOVER MODS</small></button>
-      <button className="nova-feature-tile tile-packs" onClick={()=>onNavigate("modpacks")}><div className="nova-tile-top"><span><Box size={19}/></span><ArrowUpRight size={16}/></div><div><b>Modpacks</b><p>Explore complete experiences from creators.</p></div><small>EXPLORE PACKS</small></button>
-      <button className="nova-feature-tile tile-instances" onClick={()=>onNavigate("instances")}><div className="nova-tile-top"><span><Layers3 size={19}/></span><ArrowUpRight size={16}/></div><div><b>Instances</b><p>Organise versions, loaders and profiles.</p></div><small>MANAGE SETUPS</small></button>
-      <button className="nova-feature-tile tile-pvp" onClick={()=>onNavigate("pvp")}><div className="nova-tile-top"><span><Gamepad2 size={19}/></span><ArrowUpRight size={16}/></div><div><b>PvP toolkit</b><p>Configure the client features you use.</p></div><small>CUSTOMIZE CLIENT</small></button>
+
+    <section className="nova-dashboard-section nova-loader-section">
+      <div className="nova-dashboard-heading"><div><div className="eyebrow">PICK YOUR MOD LOADER</div><h2>Choose how you play</h2><p>Switch loaders at any time from the launcher bar.</p></div><span className="nova-dashboard-step">01 <i/> SETUP</span></div>
+      <div className="nova-loader-choice-grid">{LAUNCH_LOADERS.map((loader,index)=><button type="button" key={loader.id} className={"nova-loader-choice"+(loaderType===loader.id?" selected":"")} aria-pressed={loaderType===loader.id} onClick={()=>setLoaderType(loader.id)}><span className={"nova-loader-choice-mark loader-mark-"+loader.id}>{index===0?<Cpu size={16}/>:loader.id==="fabric"?<Activity size={16}/>:loader.id==="forge"?<Box size={16}/>:loader.id==="neoforge"?<WandSparkles size={16}/>:loader.id==="quilt"?<Blocks size={16}/>:<Clock3 size={16}/>}</span><span><b>{loader.label}</b><small>{loader.description}</small></span>{loaderType===loader.id&&<CheckCircle2 size={15} className="nova-loader-check"/>}</button>)}</div>
+    </section>
+
+    <section className="nova-dashboard-section nova-discovery-section">
+      <div className="nova-dashboard-heading"><div><div className="eyebrow">02 <i className="nova-heading-divider"/> DISCOVER</div><h2>Build your next world</h2><p>Explore projects from the Minecraft community and install them into NOVA.</p></div><span className="nova-dashboard-provider"><span className="nova-modrinth-mark">M</span> MODRINTH CATALOG</span></div>
+      <div className="nova-dashboard-discovery-grid">
+        <button className="nova-discovery-tile nova-discovery-modpacks" onClick={()=>onNavigate("modpacks")}><span className="nova-discovery-tile-top"><span className="nova-modrinth-mark">M</span><span>MODRINTH</span><ArrowUpRight size={16}/></span><span className="nova-discovery-art art-pack"><Package size={29}/><i/><i/><i/></span><span className="nova-discovery-tile-copy"><b>Modpacks</b><small>Install a complete new way to play.</small></span><span className="nova-discovery-tile-link">Explore modpacks <ArrowUpRight size={13}/></span></button>
+        <button className="nova-discovery-tile nova-discovery-mods" onClick={()=>onNavigate("mods")}><span className="nova-discovery-tile-top"><span className="nova-discovery-icon-mod"><Blocks size={14}/></span><span>MOD LIBRARY</span><ArrowUpRight size={16}/></span><span className="nova-discovery-art art-mod"><Blocks size={29}/><i/><i/><i/></span><span className="nova-discovery-tile-copy"><b>Mods</b><small>Add performance, utility, and PvP tools.</small></span><span className="nova-discovery-tile-link">Browse mods <ArrowUpRight size={13}/></span></button>
+        <button className="nova-discovery-tile nova-discovery-instances" onClick={()=>onNavigate("instances")}><span className="nova-discovery-tile-top"><span className="nova-discovery-icon-instance"><Layers3 size={15}/></span><span>YOUR SETUPS</span><ArrowUpRight size={16}/></span><span className="nova-discovery-art art-instance"><Layers3 size={29}/><i/><i/><i/></span><span className="nova-discovery-tile-copy"><b>Instances</b><small>Keep each version and loader separate.</small></span><span className="nova-discovery-tile-link">Manage instances <ArrowUpRight size={13}/></span></button>
+      </div>
+      <div className="nova-dashboard-source-row"><span className="nova-modrinth-mark">M</span><span><b>Modrinth is ready</b><small>Search packs and mods, choose a release, install it into your profile.</small></span><span className="nova-source-connected"><i/> CONNECTED</span><div className="nova-source-divider"/><span className="nova-curseforge-mark">C</span><span><b>CurseForge</b><small>Available in the catalog provider switcher.</small></span><span className="nova-source-connected"><i/> READY</span></div>
     </section>
   </div>;
 }
@@ -647,6 +643,22 @@ function EmptyPage({ page, setPage }) {
   return <div className="empty-state"><div className="empty-icon"><Icon size={27}/></div><div className="eyebrow">NOVA WORKSPACE</div><h2>{content.title}</h2><p>{content.desc}</p><div className="empty-note"><span className="note-mark"><Activity size={15}/></span><span>{content.note}</span></div><button className="primary-btn" onClick={() => setPage("home")}>{content.action}<ArrowUpRight size={15}/></button></div>;
 }
 
+function NovaTaskbar({ page, setPage, selectedVersion, setSelectedVersion, versions, versionsLoading, loaderType, setLoaderType, launching, signedIn, onLaunch }) {
+  return <nav className="nova-taskbar" aria-label="NOVA launcher taskbar">
+    <div className="nova-taskbar-game"><span className="nova-taskbar-game-icon"><Play size={15} fill="currentColor"/></span><span><small>QUICK LAUNCH</small><b>{selectedVersion||"Choose version"} · {loaderLabel(loaderType)}</b></span></div>
+    <div className="nova-taskbar-shortcuts" aria-label="Catalog shortcuts">
+      <button className={page==="modpacks"?"active":""} onClick={()=>setPage("modpacks")}><span className="nova-modrinth-mark">M</span><span>Modpacks</span></button>
+      <button className={page==="mods"?"active":""} onClick={()=>setPage("mods")}><span className="nova-taskbar-mod-icon"><Blocks size={14}/></span><span>Mods</span></button>
+      <button className={page==="instances"?"active":""} onClick={()=>setPage("instances")}><span className="nova-taskbar-instance-icon"><Layers3 size={14}/></span><span>Instances</span></button>
+    </div>
+    <div className="nova-taskbar-selects">
+      <label><span>GAME VERSION</span><select value={selectedVersion} onChange={event=>setSelectedVersion(event.target.value)} disabled={versionsLoading||versions.length===0}><option value="" disabled>{versionsLoading?"Loading…":"Choose version"}</option>{versions.map(version=><option key={version.id} value={version.id}>{version.id}{version.type==="snapshot"?" · Snapshot":""}</option>)}</select></label>
+      <label><span>MOD LOADER</span><select value={loaderType} onChange={event=>setLoaderType(event.target.value)}>{LAUNCH_LOADERS.map(loader=><option key={loader.id} value={loader.id}>{loader.label}</option>)}</select></label>
+    </div>
+    <button className="nova-taskbar-launch" onClick={onLaunch} disabled={launching||!signedIn||versionsLoading||!selectedVersion}><Play size={13} fill="currentColor"/>{launching?"Launching…":"Play Minecraft"}<ArrowUpRight size={14}/></button>
+  </nav>;
+}
+
 export default function App() {
   const [page, setPage] = useState("home");
   const [globalLaunchState,setGlobalLaunchState]=useState(()=>{try{return JSON.parse(localStorage.getItem("nova.launchState")||"null")}catch{return null}});
@@ -832,7 +844,7 @@ export default function App() {
   };
   const titles = { home: ["Overview", "Everything you need, in one place."], instances: ["Instances", "Your game versions, neatly organized."], mods: ["Mods", "Build the Minecraft setup you want."], modpacks: ["Modpacks", "Discover a new way to play."], settings: ["Settings", "Make NOVA feel like yours."] };
   const [title, subtitle] = titles[page] || titles.home;
-  return <div className="app-shell"><Sidebar page={page} setPage={setPage} signedIn={signedIn} accountName={accountName} accountMode={accountMode} onSignOut={handleSignOut}/><main className="main-area"><Topbar title={title} subtitle={subtitle} hasDownloads={Boolean(installDialog)} onShowDownloads={()=>{setDownloadToastVisible(true);setDownloadDetailsOpen(true);}}/>{globalLaunchState&&["starting","running","stopping"].includes(globalLaunchState.phase)&&<div className={"nova-global-launch-status phase-"+globalLaunchState.phase} role="status"><span className="nova-global-launch-dot"/><b>{globalLaunchState.phase==="starting"?"Minecraft is launching":globalLaunchState.phase==="stopping"?"Minecraft is stopping":"Minecraft is running"}</b><span>{globalLaunchState.message}</span></div>}{updateInfo?.available && <div role="alert" style={{margin:"16px 28px 0",padding:"14px 18px",border:"1px solid rgba(100,160,255,.32)",borderRadius:14,background:"linear-gradient(110deg,rgba(45,105,190,.20),rgba(24,42,72,.72))",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap"}}><div style={{display:"flex",alignItems:"center",gap:12,minWidth:220}}><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b style={{display:"block"}}>Update available · NOVA {updateInfo.latestVersion}</b><span style={{fontSize:12,opacity:.78}}>The official NOVA installer will open. Follow its steps to install the update.</span></div></div><button className="primary-btn" onClick={handleInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Installing update…":"Retry update"}</button></div>}<div className="page-content">{page === "home" && <Home onNavigate={setPage} selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} versionsLoading={versionsLoading} loaderType={loaderType} setLoaderType={setLoaderType} launching={launching} onLaunch={handleLaunch} onLogin={handleLogin} onOfflineLogin={handleOfflineLogin} signedIn={signedIn} accountName={accountName} accountMode={accountMode} loginBusy={loginBusy} loginUrl={loginUrl} message={message}/>}<div style={{display:page==="mods"?"block":"none"}}><Catalog packs={false} active={page==="mods"} selectedVersion={selectedVersion} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div><div style={{display:page==="modpacks"?"block":"none"}}><Catalog packs={true} active={page==="modpacks"} selectedVersion={selectedVersion} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div>{page === "instances" && <LocalInstances versions={versions} memoryMb={memoryMb} setPage={setPage} launchState={globalLaunchState} setLaunchState={setGlobalLaunchStateAndPersist}/>}{page === "settings" && <SettingsPage memoryMb={memoryMb} setMemoryMb={setMemoryMb} updateInfo={updateInfo} updateBusy={updateBusy} updateError={updateError} onCheckUpdates={handleCheckUpdates} onInstallUpdate={handleInstallUpdate}/>}{!["home","mods","modpacks","instances","settings"].includes(page) && <EmptyPage page={page} setPage={setPage}/>}</div><footer className="main-footer"><span>© 2026 NOVA CLIENT</span><span>BUILT FOR THE NEXT SESSION <Sparkles size={12}/></span></footer></main>{installDialog&&downloadToastVisible&&<aside className="nova-download-toast" role="status" aria-live="polite">
+  return <div className="app-shell nova-redesigned-app"><Sidebar page={page} setPage={setPage} signedIn={signedIn} accountName={accountName} accountMode={accountMode} onSignOut={handleSignOut}/><main className="main-area"><Topbar title={title} subtitle={subtitle} hasDownloads={Boolean(installDialog)} onShowDownloads={()=>{setDownloadToastVisible(true);setDownloadDetailsOpen(true);}}/>{globalLaunchState&&["starting","running","stopping"].includes(globalLaunchState.phase)&&<div className={"nova-global-launch-status phase-"+globalLaunchState.phase} role="status"><span className="nova-global-launch-dot"/><b>{globalLaunchState.phase==="starting"?"Minecraft is launching":globalLaunchState.phase==="stopping"?"Minecraft is stopping":"Minecraft is running"}</b><span>{globalLaunchState.message}</span></div>}{updateInfo?.available && <div role="alert" style={{margin:"16px 28px 0",padding:"14px 18px",border:"1px solid rgba(100,160,255,.32)",borderRadius:14,background:"linear-gradient(110deg,rgba(45,105,190,.20),rgba(24,42,72,.72))",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap"}}><div style={{display:"flex",alignItems:"center",gap:12,minWidth:220}}><div className="feature-icon blue"><ArrowDownToLine size={18}/></div><div><b style={{display:"block"}}>Update available · NOVA {updateInfo.latestVersion}</b><span style={{fontSize:12,opacity:.78}}>The official NOVA installer will open. Follow its steps to install the update.</span></div></div><button className="primary-btn" onClick={handleInstallUpdate} disabled={updateBusy}><ArrowDownToLine size={14}/>{updateBusy?"Installing update…":"Retry update"}</button></div>}<div className="page-content">{page === "home" && <Home onNavigate={setPage} selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} versionsLoading={versionsLoading} loaderType={loaderType} setLoaderType={setLoaderType} launching={launching} onLaunch={handleLaunch} onLogin={handleLogin} onOfflineLogin={handleOfflineLogin} signedIn={signedIn} accountName={accountName} accountMode={accountMode} loginBusy={loginBusy} loginUrl={loginUrl} message={message}/>}<div style={{display:page==="mods"?"block":"none"}}><Catalog packs={false} active={page==="mods"} selectedVersion={selectedVersion} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div><div style={{display:page==="modpacks"?"block":"none"}}><Catalog packs={true} active={page==="modpacks"} selectedVersion={selectedVersion} memoryMb={memoryMb} signedIn={signedIn} installDialog={installDialog} setInstallDialog={updateInstallDialog}/></div>{page === "instances" && <LocalInstances versions={versions} memoryMb={memoryMb} setPage={setPage} launchState={globalLaunchState} setLaunchState={setGlobalLaunchStateAndPersist}/>}{page === "settings" && <SettingsPage memoryMb={memoryMb} setMemoryMb={setMemoryMb} updateInfo={updateInfo} updateBusy={updateBusy} updateError={updateError} onCheckUpdates={handleCheckUpdates} onInstallUpdate={handleInstallUpdate}/>}{!["home","mods","modpacks","instances","settings"].includes(page) && <EmptyPage page={page} setPage={setPage}/>}</div><footer className="main-footer"><span>© 2026 NOVA CLIENT</span><span>BUILT FOR THE NEXT SESSION <Sparkles size={12}/></span></footer></main><NovaTaskbar page={page} setPage={setPage} selectedVersion={selectedVersion} setSelectedVersion={setSelectedVersion} versions={versions} versionsLoading={versionsLoading} loaderType={loaderType} setLoaderType={setLoaderType} launching={launching} signedIn={signedIn} onLaunch={handleLaunch}/>{installDialog&&downloadToastVisible&&<aside className="nova-download-toast" role="status" aria-live="polite">
     <div className="nova-download-toast-head"><div className={"nova-download-toast-icon"+(installDialog.done?(installDialog.error?" failed":" complete"):"")}><ArrowDownToLine size={17}/></div><div className="nova-download-toast-heading"><b>{installDialog.name}</b><span>{installDialog.done?(installDialog.error?"Installation failed":"Download complete"):installDialog.status||"Downloading files"}</span></div><button className="nova-download-toast-close" title="Hide notification (download continues)" onClick={()=>{setDownloadToastDismissed(true);setDownloadToastVisible(false);}}><X size={15}/></button></div>
     <div className="nova-download-toast-track"><div className={"nova-download-toast-fill"+(!installDialog.done?" active":"")+(installDialog.error?" failed":"")} style={{width:(installDialog.done?100:(typeof installDialog.progress==="number"?installDialog.progress:34))+"%"}}/></div>
     <div className="nova-download-toast-foot"><span>{typeof installDialog.progress==="number"?installDialog.progress+"%":installDialog.done?"Finished":"Working in background"}</span><button onClick={()=>setDownloadDetailsOpen(v=>!v)}>{downloadDetailsOpen?"Hide details":"Details"}</button></div>

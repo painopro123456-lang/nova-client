@@ -629,3 +629,290 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .instance-card-actions{width:100%;justify-content:flex-end}
   .nova-pack-manager{width:calc(100vw - 10px);max-height:calc(100dvh - 10px);padding:10px}
 }
+
+
+/* 0.1.330 command center: a structural dashboard and persistent launcher dock. */
+.nova-redesigned-app{position:relative;min-height:100vh;padding-bottom:0!important}
+.nova-redesigned-app .sidebar.nova-sidebar{width:232px;padding:19px 13px 13px;background:linear-gradient(180deg,#10141e 0%,#0a0d15 100%);border-right:1px solid rgba(180,188,225,.1);box-shadow:14px 0 42px #0003}
+.nova-redesigned-app .nova-brand{margin-bottom:22px;padding:0 7px 17px;border-bottom:1px solid rgba(180,188,225,.08)}
+.nova-redesigned-app .nova-brand-symbol{width:36px;height:36px;border-radius:11px}
+.nova-redesigned-app .nova-profile{margin-bottom:20px;padding:10px;border-radius:10px;background:#ffffff06}
+.nova-redesigned-app .nova-side-overline{margin:0 9px 11px;font-size:8px;letter-spacing:1.7px}
+.nova-redesigned-app .nav-group{margin-bottom:17px}
+.nova-redesigned-app .nav-label{padding:0 10px 7px;font-size:8px;letter-spacing:1.5px}
+.nova-redesigned-app .nav-item{position:relative;min-height:38px;margin:2px 0;padding:9px 10px;border:1px solid transparent;border-radius:8px;font-size:11px}
+.nova-redesigned-app .nav-item.active{border-color:#a28cff23;background:linear-gradient(100deg,#a28cff20,#80d9ed08);box-shadow:inset 2px 0 var(--violet),0 5px 15px #0002}
+.nova-redesigned-app .nova-sidebar-status{padding:9px 9px;border:1px solid #ffffff0b;border-radius:7px;background:#ffffff04;font-size:8px}
+.nova-redesigned-app .help-link{padding:8px 9px;font-size:9px}
+.nova-redesigned-app .nova-sidebar-foot{margin-top:8px;padding:12px 8px 0;font-size:7px}
+.nova-redesigned-app .main-area{width:calc(100% - 232px);margin-left:232px;padding-bottom:78px}
+.nova-redesigned-app .topbar{height:79px;padding:15px 27px;border-bottom-color:rgba(180,188,225,.09);background:linear-gradient(90deg,#0b0e17ec,#0b0e17bf);backdrop-filter:blur(18px)}
+.nova-redesigned-app .nova-page-heading .eyebrow{font-size:7px;letter-spacing:1.35px}
+.nova-redesigned-app .topbar h1{margin:5px 0 2px;font-size:20px}
+.nova-redesigned-app .topbar p{font-size:9px}
+.nova-redesigned-app .nova-top-status{height:25px;padding:0 9px;border:1px solid rgba(180,188,225,.1);border-radius:20px;background:#ffffff04;font-size:7px;letter-spacing:1px}
+.nova-redesigned-app .page-content{width:100%;max-width:1440px;padding:19px 27px 95px}
+.nova-redesigned-app .main-footer{padding:11px 27px;font-size:7px}
+.nova-redesigned-app .nova-command-center{display:flex;flex-direction:column;gap:17px}
+.nova-redesigned-app .nova-command-strip{margin:1px 2px 0;font-size:7px}
+.nova-redesigned-app .nova-command-strip small{font-size:7px}
+.nova-redesigned-app .nova-overview-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.72fr);gap:20px;min-height:318px;overflow:hidden;padding:24px;border:1px solid #a28cff30;border-radius:17px;background:linear-gradient(112deg,#17172a 0%,#171929 47%,#111e2b 100%);box-shadow:0 18px 48px #0003}
+.nova-redesigned-app .nova-overview-hero:before{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#080a1199 0%,transparent 72%),radial-gradient(ellipse at 79% 33%,#80d9ed15,transparent 29%);content:""}
+.nova-redesigned-app .nova-overview-copy{position:relative;z-index:2;align-self:center;max-width:530px;padding:8px 0 8px 5px}
+.nova-redesigned-app .nova-overview-copy .nova-hero-kicker{font-size:8px;letter-spacing:1.2px}
+.nova-redesigned-app .nova-overview-copy h2{margin:15px 0 10px;font-size:clamp(37px,4vw,52px);line-height:.98;letter-spacing:-2.8px}
+.nova-redesigned-app .nova-overview-copy h2 em{color:var(--violet)}
+.nova-redesigned-app .nova-overview-copy>p{max-width:360px;margin:0;color:#aaaabd;font-size:10px;line-height:1.7}
+.nova-redesigned-app .nova-overview-proof{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.nova-redesigned-app .nova-overview-proof span{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #ffffff12;border-radius:5px;background:#0b0d1599;color:#aaa9bc;font-size:7px;letter-spacing:.7px}
+.nova-redesigned-app .nova-overview-proof i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 7px #80d9ed66}
+.nova-redesigned-app .nova-overview-visual{position:absolute;z-index:-1;top:0;right:24%;bottom:0;width:42%;overflow:hidden;opacity:.88}
+.nova-redesigned-app .nova-overview-glow{position:absolute;top:23px;left:31%;width:170px;height:170px;border-radius:50%;background:#8c7bff2a;filter:blur(34px)}
+.nova-redesigned-app .nova-overview-sun{position:absolute;top:56px;left:48%;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,#b6a7ff,#596cb2);box-shadow:0 0 48px #a28cff70}
+.nova-redesigned-app .nova-overview-mountain{position:absolute;bottom:0;left:0;width:100%;height:63%;clip-path:polygon(0 100%,0 63%,15% 63%,28% 31%,42% 58%,59% 17%,75% 59%,87% 39%,100% 66%,100% 100%)}
+.nova-redesigned-app .nova-overview-mountain.mountain-back{transform:translate(-17px,-20px);background:#383553;opacity:.8}
+.nova-redesigned-app .nova-overview-mountain.mountain-front{background:linear-gradient(135deg,#282b42,#101722 78%)}
+.nova-redesigned-app .nova-overview-tower{position:absolute;bottom:36px;left:52%;width:24px;height:89px;background:linear-gradient(90deg,#1b1e2c,#525173,#1b1e2c);border:1px solid #b7a6ff55;clip-path:polygon(25% 0,75% 0,75% 14%,100% 14%,100% 100%,0 100%,0 14%,25% 14%)}
+.nova-redesigned-app .nova-overview-cube{position:absolute;width:28px;height:28px;transform:rotate(35deg) skew(-5deg,-5deg);border:1px solid #a9a0ff77;background:linear-gradient(135deg,#806de455,#22243f88);box-shadow:inset 0 0 13px #8e7aff44}
+.nova-redesigned-app .nova-overview-cube.cube-one{right:13%;bottom:43px}
+.nova-redesigned-app .nova-overview-cube.cube-two{left:26%;bottom:24px;width:20px;height:20px}
+.nova-redesigned-app .nova-overview-coordinate{position:absolute;right:6%;bottom:13px;color:#aaa2c5;font:7px var(--mono);letter-spacing:1px}
+.nova-redesigned-app .nova-account-card{position:relative;z-index:3;align-self:center;padding:15px;border:1px solid #ffffff17;border-radius:11px;background:linear-gradient(145deg,#101420eF,#12131feF);box-shadow:0 12px 32px #0004;backdrop-filter:blur(16px)}
+.nova-redesigned-app .nova-account-card-top{display:flex;align-items:center;justify-content:space-between}
+.nova-redesigned-app .nova-account-card-top .eyebrow{font-size:7px;letter-spacing:1.2px}
+.nova-redesigned-app .nova-account-live,.nova-redesigned-app .nova-account-offline{display:flex;align-items:center;gap:5px;color:#82dbb8;font:7px var(--mono);letter-spacing:.7px}
+.nova-redesigned-app .nova-account-live i,.nova-redesigned-app .nova-account-offline i{width:5px;height:5px;border-radius:50%;background:#72d7ad;box-shadow:0 0 7px #72d7ad88}
+.nova-redesigned-app .nova-account-offline{color:#a3a6ba}.nova-redesigned-app .nova-account-offline i{background:#a3a6ba;box-shadow:none}
+.nova-redesigned-app .nova-account-identity{display:flex;align-items:center;gap:9px;margin:15px 0 13px}
+.nova-redesigned-app .nova-account-avatar{display:grid;place-items:center;width:35px;height:35px;border:1px solid #a28cff55;border-radius:10px;background:linear-gradient(140deg,#514684,#24243a);color:#ddd5ff;font:700 13px var(--display)}
+.nova-redesigned-app .nova-account-identity>div:last-child{display:flex;min-width:0;flex-direction:column;gap:4px}
+.nova-redesigned-app .nova-account-identity b{overflow:hidden;color:#f0eff7;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.nova-redesigned-app .nova-account-identity span{color:#85899f;font-size:8px}
+.nova-redesigned-app .nova-connect-btn{width:100%;height:34px;justify-content:space-between;padding-inline:10px;font-size:8px}
+.nova-redesigned-app .nova-login-link{display:flex;align-items:center;justify-content:space-between;margin:9px 0;color:#bcb1ff;text-decoration:none;font-size:8px}
+.nova-redesigned-app .nova-offline-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;margin-top:10px;padding:9px 0 1px;border:0;border-top:1px solid #ffffff12;background:transparent;color:#a6a6b8;text-align:left;font-size:8px}
+.nova-redesigned-app .nova-offline-account-form{margin-top:12px}
+.nova-redesigned-app .nova-offline-account-form>p{margin:8px 0 0;color:#8f93a8;font-size:8px;line-height:1.5}
+.nova-redesigned-app .nova-account-message{max-height:54px;overflow:auto;margin:9px 0 0;padding:8px;border:1px solid #a28cff24;border-radius:6px;background:#a28cff0b;color:#cbc8dc;font-size:8px;line-height:1.5}
+.nova-redesigned-app .nova-active-profile-row{display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid rgba(180,188,225,.1);border-radius:10px;background:linear-gradient(90deg,#141724,#11141f)}
+.nova-redesigned-app .nova-active-profile-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid #a28cff30;border-radius:9px;background:#a28cff12;color:#bdadff}
+.nova-redesigned-app .nova-active-profile-copy{display:flex;min-width:175px;flex-direction:column;gap:4px}
+.nova-redesigned-app .nova-active-profile-copy .eyebrow{font-size:7px;letter-spacing:1.2px}
+.nova-redesigned-app .nova-active-profile-copy>b{color:#f0eff6;font-size:10px}
+.nova-redesigned-app .nova-active-profile-copy>b i{color:#777b91;font-style:normal}
+.nova-redesigned-app .nova-active-profile-copy>small{color:#85889d;font-size:8px}
+.nova-redesigned-app .nova-active-profile-separator{width:1px;height:31px;margin:0 7px;background:#ffffff12}
+.nova-redesigned-app .nova-active-profile-tip{display:flex;align-items:center;gap:8px;flex:1}
+.nova-redesigned-app .nova-profile-ready-dot{width:7px;height:7px;border-radius:50%;background:#7bdbb1;box-shadow:0 0 9px #7bdbb177}
+.nova-redesigned-app .nova-active-profile-tip>span:last-child{display:flex;flex-direction:column;gap:3px}
+.nova-redesigned-app .nova-active-profile-tip b{font-size:8px;font-weight:600}
+.nova-redesigned-app .nova-active-profile-tip small{color:#84889c;font-size:7px}
+.nova-redesigned-app .nova-manage-btn{height:31px;padding-inline:10px;font-size:8px}
+.nova-redesigned-app .nova-dashboard-section{display:flex;flex-direction:column;gap:12px}
+.nova-redesigned-app .nova-dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.nova-redesigned-app .nova-dashboard-heading .eyebrow{font-size:7px;letter-spacing:1.3px}
+.nova-redesigned-app .nova-dashboard-heading h2{margin:5px 0 3px;font-size:17px;letter-spacing:-.5px}
+.nova-redesigned-app .nova-dashboard-heading p{margin:0;color:#9296ab;font-size:8px}
+.nova-redesigned-app .nova-dashboard-step{display:flex;align-items:center;gap:7px;color:#83879c;font:7px var(--mono);letter-spacing:.8px}
+.nova-redesigned-app .nova-dashboard-step:first-letter{color:var(--violet)}
+.nova-redesigned-app .nova-dashboard-step i,.nova-heading-divider{width:19px;height:1px;background:#a28cff55}
+.nova-redesigned-app .nova-loader-choice-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.nova-redesigned-app .nova-loader-choice{position:relative;display:flex;min-width:0;align-items:center;gap:8px;padding:10px 8px;border:1px solid rgba(180,188,225,.1);border-radius:8px;background:linear-gradient(145deg,#151827,#10131e);color:#e9e8f1;text-align:left;transition:transform .16s,border-color .16s,background .16s}
+.nova-redesigned-app .nova-loader-choice:hover{transform:translateY(-2px);border-color:#a28cff55}
+.nova-redesigned-app .nova-loader-choice.selected{border-color:#a28cff75;background:linear-gradient(135deg,#25213c,#121723);box-shadow:inset 0 0 0 1px #a28cff20,0 8px 20px #0002}
+.nova-redesigned-app .nova-loader-choice-mark{display:grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid #a28cff25;border-radius:8px;background:#a28cff12;color:#b9a8ff}
+.nova-redesigned-app .loader-mark-forge{color:#e0a46a;border-color:#e0a46a30;background:#e0a46a12}
+.nova-redesigned-app .loader-mark-neoforge{color:#87d8ed;border-color:#87d8ed30;background:#87d8ed12}
+.nova-redesigned-app .loader-mark-quilt{color:#87d8b7;border-color:#87d8b730;background:#87d8b712}
+.nova-redesigned-app .loader-mark-legacyfabric{color:#d4c179;border-color:#d4c17930;background:#d4c17912}
+.nova-redesigned-app .nova-loader-choice>span:nth-child(2){display:flex;min-width:0;flex-direction:column;gap:3px}
+.nova-redesigned-app .nova-loader-choice b{font-size:8px}
+.nova-redesigned-app .nova-loader-choice small{overflow:hidden;color:#888da2;font-size:7px;text-overflow:ellipsis;white-space:nowrap}
+.nova-redesigned-app .nova-loader-check{position:absolute;top:6px;right:6px;color:#c2b5ff}
+.nova-redesigned-app .nova-dashboard-provider{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #ffffff12;border-radius:6px;background:#ffffff04;color:#999caf;font:7px var(--mono);letter-spacing:.8px}
+.nova-redesigned-app .nova-modrinth-mark{display:grid;place-items:center;width:21px;height:21px;flex:none;border:1px solid #77dba732;border-radius:6px;background:#63d99718;color:#7be5aa;font:800 11px var(--display)}
+.nova-redesigned-app .nova-dashboard-discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nova-redesigned-app .nova-discovery-tile{position:relative;display:flex;min-height:185px;flex-direction:column;overflow:hidden;padding:12px;border:1px solid rgba(180,188,225,.1);border-radius:10px;background:linear-gradient(145deg,#151827,#10131e);color:#eeeef6;text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s}
+.nova-redesigned-app .nova-discovery-tile:hover{transform:translateY(-3px);border-color:#a28cff50;box-shadow:0 14px 32px #0003}
+.nova-redesigned-app .nova-discovery-tile-top{display:flex;align-items:center;gap:7px;color:#84889d;font:7px var(--mono);letter-spacing:.9px}
+.nova-redesigned-app .nova-discovery-tile-top>svg:last-child{margin-left:auto;color:#9590b7}
+.nova-redesigned-app .nova-discovery-icon-mod,.nova-redesigned-app .nova-discovery-icon-instance{display:grid;place-items:center;width:21px;height:21px;border:1px solid #a28cff25;border-radius:6px;background:#a28cff11;color:#b5a6ff}
+.nova-redesigned-app .nova-discovery-icon-instance{color:#80d9ed;background:#80d9ed10;border-color:#80d9ed25}
+.nova-redesigned-app .nova-discovery-art{position:absolute;top:38px;right:20px;display:grid;place-items:center;width:78px;height:68px;border:1px solid #a28cff1f;border-radius:19px;background:linear-gradient(145deg,#a28cff21,#80d9ed08);color:#b8a9ff;transform:rotate(8deg)}
+.nova-redesigned-app .nova-discovery-art>i{position:absolute;width:13px;height:13px;border:1px solid #c1b8ff66;border-radius:4px;background:#6a5bb04d;transform:rotate(18deg)}
+.nova-redesigned-app .nova-discovery-art>i:nth-of-type(1){top:-5px;right:2px}
+.nova-redesigned-app .nova-discovery-art>i:nth-of-type(2){right:-5px;bottom:7px;background:#65b9d94d}
+.nova-redesigned-app .nova-discovery-art>i:nth-of-type(3){bottom:-5px;left:8px;background:#7fd5b64d}
+.nova-redesigned-app .nova-discovery-mods .nova-discovery-art{color:#84d7ed;background:linear-gradient(145deg,#80d9ed1e,#a28cff09);border-color:#80d9ed20}
+.nova-redesigned-app .nova-discovery-instances .nova-discovery-art{color:#9ad7c5;background:linear-gradient(145deg,#80d9ed18,#80d9ed06);border-color:#80d9ed20}
+.nova-redesigned-app .nova-discovery-tile-copy{display:flex;max-width:68%;flex-direction:column;gap:5px;margin-top:auto}
+.nova-redesigned-app .nova-discovery-tile-copy b{font:600 13px var(--display);letter-spacing:-.25px}
+.nova-redesigned-app .nova-discovery-tile-copy small{color:#9296aa;font-size:8px;line-height:1.45}
+.nova-redesigned-app .nova-discovery-tile-link{display:flex;align-items:center;gap:5px;margin-top:12px;padding-top:9px;border-top:1px solid #ffffff10;color:#b6a9ff;font-size:8px}
+.nova-redesigned-app .nova-dashboard-source-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(180,188,225,.08);border-radius:8px;background:#10131c}
+.nova-redesigned-app .nova-dashboard-source-row>span:nth-child(2),.nova-redesigned-app .nova-dashboard-source-row>span:nth-child(6){display:flex;min-width:0;flex-direction:column;gap:3px}
+.nova-redesigned-app .nova-dashboard-source-row b{font-size:8px}
+.nova-redesigned-app .nova-dashboard-source-row small{color:#85899d;font-size:7px}
+.nova-redesigned-app .nova-source-connected{display:flex;align-items:center;gap:5px;margin-left:auto;color:#81d9b1;font:6px var(--mono);letter-spacing:.5px}
+.nova-redesigned-app .nova-source-connected i{width:5px;height:5px;border-radius:50%;background:#7bdbb1}
+.nova-redesigned-app .nova-source-divider{width:1px;height:27px;margin:0 7px;background:#ffffff12}
+.nova-redesigned-app .nova-curseforge-mark{display:grid;place-items:center;width:21px;height:21px;flex:none;border:1px solid #e39a4c35;border-radius:6px;background:#e39a4c14;color:#e9a55b;font:800 10px var(--display)}
+.nova-redesigned-app .nova-taskbar{position:fixed;z-index:8;right:0;bottom:0;left:232px;display:flex;height:70px;align-items:center;gap:12px;padding:8px 18px;border-top:1px solid rgba(180,188,225,.14);background:#0c0e16f5;box-shadow:0 -15px 40px #0004;backdrop-filter:blur(20px)}
+.nova-redesigned-app .nova-taskbar-game{display:flex;min-width:116px;align-items:center;gap:8px}
+.nova-redesigned-app .nova-taskbar-game-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid #a28cff4a;border-radius:9px;background:linear-gradient(145deg,#a28cff26,#25213c);color:#c7baff}
+.nova-redesigned-app .nova-taskbar-game>span:last-child{display:flex;min-width:0;flex-direction:column;gap:4px}
+.nova-redesigned-app .nova-taskbar-game small{color:#81859b;font:6px var(--mono);letter-spacing:.9px}
+.nova-redesigned-app .nova-taskbar-game b{overflow:hidden;color:#eeedf6;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.nova-redesigned-app .nova-taskbar-shortcuts{display:flex;align-items:center;gap:2px}
+.nova-redesigned-app .nova-taskbar-shortcuts button{display:flex;height:36px;align-items:center;gap:6px;padding:0 7px;border:1px solid transparent;border-radius:7px;background:transparent;color:#9da0b4;font-size:8px}
+.nova-redesigned-app .nova-taskbar-shortcuts button:hover,.nova-redesigned-app .nova-taskbar-shortcuts button.active{border-color:#ffffff11;background:#ffffff08;color:#eeeef7}
+.nova-redesigned-app .nova-taskbar-shortcuts .nova-modrinth-mark,.nova-redesigned-app .nova-taskbar-mod-icon,.nova-redesigned-app .nova-taskbar-instance-icon{display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:6px}
+.nova-redesigned-app .nova-taskbar-shortcuts .nova-modrinth-mark{font-size:10px}
+.nova-redesigned-app .nova-taskbar-mod-icon{border:1px solid #80d9ed32;background:#80d9ed12;color:#8adcf0}
+.nova-redesigned-app .nova-taskbar-instance-icon{border:1px solid #a28cff32;background:#a28cff12;color:#b6a7ff}
+.nova-redesigned-app .nova-taskbar-selects{display:flex;flex:1;justify-content:flex-end;gap:9px}
+.nova-redesigned-app .nova-taskbar-selects label{display:flex;min-width:104px;flex-direction:column;gap:3px;padding-left:10px;border-left:1px solid #ffffff12}
+.nova-redesigned-app .nova-taskbar-selects label>span{color:#767b92;font:6px var(--mono);letter-spacing:.9px}
+.nova-redesigned-app .nova-taskbar-selects select{width:100%;min-width:0;padding:2px 16px 2px 0;border:0;outline:0;background:transparent;color:#e6e4ee;font:500 8px var(--display)}
+.nova-redesigned-app .nova-taskbar-selects option{background:#151827;color:#f4f4fa}
+.nova-redesigned-app .nova-taskbar-launch{display:flex;height:38px;min-width:112px;align-items:center;justify-content:center;gap:7px;padding:0 10px;border:1px solid #b2a2ff;background:linear-gradient(120deg,#a28cff,#7561d5);border-radius:8px;color:white;font-size:8px;font-weight:700;box-shadow:0 5px 18px #8b6cff28}
+.nova-redesigned-app .nova-taskbar-launch:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+.nova-redesigned-app .nova-taskbar-launch:disabled{opacity:.5;cursor:not-allowed}
+.nova-redesigned-app .nova-global-launch-status{margin:10px 27px 0}
+.nova-redesigned-app .nova-download-toast{right:18px;bottom:82px}
+.nova-redesigned-app .nova-discovery-page{padding:0 0 18px}
+.nova-redesigned-app .nova-discovery-hero{min-height:250px;padding:26px 29px;border-radius:15px}
+.nova-redesigned-app .nova-discovery-copy h2{font-size:clamp(32px,3.2vw,43px);letter-spacing:-1.8px}
+.nova-redesigned-app .nova-discovery-showcase{transform:scale(.92);transform-origin:center right}
+.nova-redesigned-app .catalog-section-head{margin:20px 0 10px}
+.nova-redesigned-app .catalog-section-head h3{font-size:16px}
+.nova-redesigned-app .catalog-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.nova-redesigned-app .catalog-search{height:40px;margin:0;border-radius:8px}
+.nova-redesigned-app .catalog-source-pill{display:flex;align-items:center;padding:0 10px;border:1px solid #ffffff12;border-radius:8px;background:#11141f;color:#9699ac;font-size:7px;letter-spacing:.8px}
+.nova-redesigned-app .catalog-loader-row{display:flex;align-items:center;gap:8px;margin:10px 0 12px}
+.nova-redesigned-app .catalog-loader-row>span{margin-right:2px;color:#777c92;font:7px var(--mono);letter-spacing:1px}
+.nova-redesigned-app .loader-filter{height:29px;padding:0 10px;border-radius:6px;font-size:8px}
+.nova-redesigned-app .loader-filter.active{background:#a28cff1c!important;border-color:#a28cff45!important;color:#c7baff!important}
+.nova-redesigned-app .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nova-redesigned-app .catalog-card{padding:11px;border-radius:10px}
+.nova-redesigned-app .project-card-top{height:105px;margin:-11px -11px 0;overflow:hidden;border-radius:10px 10px 0 0}
+.nova-redesigned-app .project-card-top>img{width:100%;height:100%;object-fit:cover}
+.nova-redesigned-app .project-source,.nova-redesigned-app .project-rank{top:8px}
+.nova-redesigned-app .catalog-card h3{font-size:10px}
+.nova-redesigned-app .catalog-card>p{height:37px;font-size:8px}
+.nova-redesigned-app .catalog-meta{font-size:7px}
+.nova-redesigned-app .pack-install-row .primary-btn{width:100%;height:31px;font-size:8px}
+.nova-redesigned-app .catalog-pagination{margin-top:15px}
+.nova-redesigned-app .nova-instances-page{padding:0 0 16px}
+.nova-redesigned-app .nova-instances-hero{min-height:208px;padding:25px 27px;border-radius:15px}
+.nova-redesigned-app .nova-instances-copy h2{font-size:clamp(30px,3vw,39px)}
+.nova-redesigned-app .nova-instance-create-panel{max-width:260px;padding:15px;border-radius:11px}
+.nova-redesigned-app .nova-instance-library-bar{margin:17px 0 13px;padding:11px 13px;border-radius:8px}
+.nova-redesigned-app .instance-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nova-redesigned-app .instance-card{min-height:112px;padding:11px;border-radius:10px}
+.nova-redesigned-app .instance-card-art{width:40px;height:40px;border-radius:10px}
+.nova-redesigned-app .instance-card-copy b{font-size:10px}
+.nova-redesigned-app .instance-card-copy>span{font-size:8px}
+.nova-redesigned-app .nova-settings-page{padding:0 0 16px}
+.nova-redesigned-app .nova-settings-heading{min-height:165px;margin-bottom:15px;padding:21px 25px;border-radius:14px}
+.nova-redesigned-app .nova-settings-heading h2{font-size:34px}
+.nova-redesigned-app .nova-settings-layout{grid-template-columns:185px minmax(0,1fr);gap:12px}
+.nova-redesigned-app .nova-settings-rail{padding:11px;border-radius:9px}
+.nova-redesigned-app .nova-settings-rail a{padding:9px 7px;font-size:8px}
+.nova-redesigned-app .nova-settings-summary{padding:12px 14px;border-radius:9px}
+.nova-redesigned-app .nova-settings-grid{gap:9px}
+.nova-redesigned-app .nova-settings-card{padding:13px;border-radius:10px}
+.nova-redesigned-app .nova-settings-card h3{font-size:12px}
+.nova-redesigned-app .nova-settings-card>p,.nova-redesigned-app .nova-settings-card>small{font-size:8px;line-height:1.55}
+.nova-redesigned-app .nova-launch-message{margin-top:8px}
+@media(max-width:1180px){
+  .nova-redesigned-app .page-content{padding-inline:20px}
+  .nova-redesigned-app .nova-loader-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nova-redesigned-app .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nova-redesigned-app .nova-taskbar{gap:7px;padding-inline:11px}
+  .nova-redesigned-app .nova-taskbar-game{min-width:95px}
+  .nova-redesigned-app .nova-taskbar-shortcuts button{padding-inline:5px}
+  .nova-redesigned-app .nova-taskbar-selects label{min-width:83px;padding-left:7px}
+}
+@media(max-width:960px){
+  .nova-redesigned-app .sidebar.nova-sidebar{width:66px;padding:16px 8px}
+  .nova-redesigned-app .main-area{width:calc(100% - 66px);margin-left:66px}
+  .nova-redesigned-app .nova-brand-word,.nova-redesigned-app .nova-beta,.nova-redesigned-app .nova-profile-copy,.nova-redesigned-app .nova-profile>svg,.nova-redesigned-app .nova-side-overline,.nova-redesigned-app .nav-label,.nova-redesigned-app .nav-item span,.nova-redesigned-app .nova-sidebar-bottom{display:none}
+  .nova-redesigned-app .nova-brand{justify-content:center;padding:0 0 17px}
+  .nova-redesigned-app .nova-profile{justify-content:center;padding:8px 0;background:transparent;border:0}
+  .nova-redesigned-app .nav-item{justify-content:center;padding:10px 0}
+  .nova-redesigned-app .nova-overview-hero{grid-template-columns:minmax(0,1fr) minmax(225px,.8fr);min-height:300px;padding:18px}
+  .nova-redesigned-app .nova-overview-visual{right:22%;width:48%}
+  .nova-redesigned-app .nova-active-profile-row{gap:9px}
+  .nova-redesigned-app .nova-active-profile-copy{min-width:140px}
+  .nova-redesigned-app .nova-active-profile-separator{margin:0 2px}
+  .nova-redesigned-app .nova-taskbar{left:66px}
+  .nova-redesigned-app .nova-taskbar-shortcuts button{font-size:7px}
+  .nova-redesigned-app .nova-taskbar-game{min-width:85px}
+  .nova-redesigned-app .nova-taskbar-selects{gap:4px}
+  .nova-redesigned-app .nova-taskbar-selects label{min-width:68px;padding-left:5px}
+  .nova-redesigned-app .nova-taskbar-launch{min-width:92px;font-size:7px}
+  .nova-redesigned-app .nova-settings-layout{grid-template-columns:150px minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .nova-redesigned-app .topbar{height:70px;padding:12px 14px}
+  .nova-redesigned-app .topbar p,.nova-redesigned-app .nova-top-status{display:none}
+  .nova-redesigned-app .window-controls button{width:24px}
+  .nova-redesigned-app .page-content{padding:14px 12px 120px}
+  .nova-redesigned-app .main-footer{padding:10px 13px}
+  .nova-redesigned-app .nova-overview-hero{grid-template-columns:1fr;gap:13px;padding:17px}
+  .nova-redesigned-app .nova-overview-copy{max-width:100%;padding:6px 0}
+  .nova-redesigned-app .nova-overview-copy h2{font-size:39px}
+  .nova-redesigned-app .nova-overview-copy>p{max-width:300px}
+  .nova-redesigned-app .nova-overview-visual{right:-15%;width:75%;opacity:.42}
+  .nova-redesigned-app .nova-account-card{width:100%;max-width:360px}
+  .nova-redesigned-app .nova-active-profile-row{flex-wrap:wrap}
+  .nova-redesigned-app .nova-active-profile-tip{min-width:120px}
+  .nova-redesigned-app .nova-manage-btn{margin-left:auto}
+  .nova-redesigned-app .nova-loader-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nova-redesigned-app .nova-dashboard-discovery-grid{grid-template-columns:1fr}
+  .nova-redesigned-app .nova-discovery-tile{min-height:145px}
+  .nova-redesigned-app .nova-dashboard-source-row{flex-wrap:wrap}
+  .nova-redesigned-app .nova-dashboard-source-row .nova-source-divider{display:none}
+  .nova-redesigned-app .nova-dashboard-source-row>span:nth-child(6){flex:1}
+  .nova-redesigned-app .nova-dashboard-heading{align-items:flex-start}
+  .nova-redesigned-app .nova-dashboard-provider{font-size:6px}
+  .nova-redesigned-app .nova-discovery-hero{min-height:0;padding:18px}
+  .nova-redesigned-app .nova-discovery-showcase{display:none}
+  .nova-redesigned-app .nova-discovery-tags{flex-wrap:wrap}
+  .nova-redesigned-app .catalog-search-row{grid-template-columns:1fr}
+  .nova-redesigned-app .catalog-source-pill{min-height:28px}
+  .nova-redesigned-app .catalog-loader-row{align-items:flex-start;flex-wrap:wrap}
+  .nova-redesigned-app .catalog-loader-row>div{display:flex;max-width:100%;overflow:auto}
+  .nova-redesigned-app .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nova-redesigned-app .nova-instances-hero{flex-direction:column;gap:14px;padding:18px}
+  .nova-redesigned-app .nova-instance-create-panel{width:100%;max-width:none}
+  .nova-redesigned-app .instance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nova-redesigned-app .nova-settings-layout{grid-template-columns:1fr}
+  .nova-redesigned-app .nova-settings-rail{display:flex;flex-wrap:wrap;gap:5px}
+  .nova-redesigned-app .nova-settings-rail-label,.nova-redesigned-app .nova-settings-rail-note{display:none}
+  .nova-redesigned-app .nova-settings-rail a{flex:1;justify-content:center}
+  .nova-redesigned-app .nova-taskbar{left:66px;right:0;height:auto;min-height:74px;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:7px 8px}
+  .nova-redesigned-app .nova-taskbar-game{display:none}
+  .nova-redesigned-app .nova-taskbar-shortcuts{order:1}
+  .nova-redesigned-app .nova-taskbar-selects{order:2;justify-content:flex-end;flex:1}
+  .nova-redesigned-app .nova-taskbar-selects label{min-width:65px}
+  .nova-redesigned-app .nova-taskbar-launch{order:3;min-width:100%;height:31px}
+}
+@media(max-width:480px){
+  .nova-redesigned-app .nova-command-strip small{display:none}
+  .nova-redesigned-app .nova-overview-copy h2{font-size:34px}
+  .nova-redesigned-app .nova-overview-proof{gap:4px}
+  .nova-redesigned-app .nova-overview-proof span{font-size:6px}
+  .nova-redesigned-app .nova-active-profile-separator{display:none}
+  .nova-redesigned-app .nova-active-profile-tip{flex-basis:100%}
+  .nova-redesigned-app .nova-loader-choice-grid{grid-template-columns:1fr 1fr}
+  .nova-redesigned-app .nova-dashboard-heading h2{font-size:15px}
+  .nova-redesigned-app .nova-dashboard-provider{display:none}
+  .nova-redesigned-app .catalog-grid{grid-template-columns:1fr}
+  .nova-redesigned-app .project-card-top{height:130px}
+  .nova-redesigned-app .instance-grid{grid-template-columns:1fr}
+  .nova-redesigned-app .nova-taskbar-shortcuts button{padding-inline:4px}
+  .nova-redesigned-app .nova-taskbar-shortcuts button>span:last-child{display:none}
+  .nova-redesigned-app .nova-taskbar-selects label{min-width:60px}
+}
